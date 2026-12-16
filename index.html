@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Социально-психологическая служба · Точка ИИ</title>
+  <meta name="description" content="Социально-психологическая служба ЧОУ «Точка будущего». Страница каталога «Точка ИИ»">
+  <style>
+    :root {
+      --bg: #f2f2f2;
+      --bg-dark: #161616;
+      --text: #1d1d1f;
+      --text-dark: #f5f5f7;
+      --card-bg: #ffffff;
+      --card-bg-dark: #1c1c1e;
+      --hero-acc: #0071e3;
+      --zoom: 1;
+      --radius: 18px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #161616;
+      --text: #f5f5f7;
+      --card-bg: #1c1c1e;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      zoom: var(--zoom);
+      transition: background 0.3s, color 0.3s;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid rgba(128,128,128,0.2);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .hero {
+      padding: 40px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .hero-text { flex: 1; }
+    .kicker {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--hero-acc);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .hero-title::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 32px;
+      background: var(--hero-acc);
+      border-radius: 2px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(128,128,128,0.9);
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: rgba(128,128,128,0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .hero-emblem {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid rgba(128,128,128,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 12px; right: 24px;
+      background: none; border: none;
+      font-size: 20px; cursor: pointer;
+      color: var(--text);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid rgba(128,128,128,0.2);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .content-area { min-height: 400px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--tab-color, var(--hero-acc));
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-desc { margin-bottom: 16px; color: rgba(128,128,128,0.9); }
+    .mode-badge {
+      display: inline-block;
+      background: var(--hero-acc);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    
+    .steps { list-style: none; counter-reset: step; }
+    .steps li {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 12px;
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      width: 28px; height: 28px;
+      background: rgba(128,128,128,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .term-item {
+      background: rgba(128,128,128,0.08);
+      padding: 16px;
+      border-radius: 12px;
+    }
+    .term-title { font-weight: 700; margin-bottom: 4px; color: var(--hero-acc); }
+    .term-def { font-size: 14px; }
+
+    .links-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hero-acc);
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: opacity 0.2s;
+      border: none;
+      cursor: pointer;
+      width: fit-content;
+    }
+    .link-btn:hover { opacity: 0.85; }
+
+    .prompt-block { margin-top: 16px; }
+    .prompt-toggle {
+      background: none; border: none;
+      color: var(--hero-acc);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .prompt-content {
+      display: none;
+      background: rgba(128,128,128,0.08);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      font-size: 15px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      position: relative;
+      color: var(--text);
+    }
+    .prompt-content.open { display: block; }
+    .prompt-actions {
+      display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;
+    }
+    .prompt-actions button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(128,128,128,0.3);
+      background: var(--card-bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .prompt-actions button.primary-service {
+      background: var(--hero-acc);
+      color: white;
+      border-color: var(--hero-acc);
+    }
+
+    .cons-form { display: flex; flex-direction: column; gap: 20px; }
+    .cons-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .cons-field input[type="text"],
+    .cons-field select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(128,128,128,0.3);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .cons-generate {
+      margin-top: 10px;
+      padding: 14px;
+      background: var(--hero-acc);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .deco-image {
+      margin: 24px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(128,128,128,0.05);
+    }
+    .deco-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 320px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .deco-image img:hover {
+      transform: scale(1.01);
+    }
+    .deco-caption {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(128,128,128,0.7);
+      font-style: italic;
+      padding: 12px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+      background: none; border: none;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 40px 0;
+      border-top: 1px solid rgba(128,128,128,0.2);
+      text-align: center;
+      font-size: 14px;
+      color: rgba(128,128,128,0.8);
+    }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; }
+      .hero-emblem { align-self: flex-end; margin-top: -60px; }
+      .hero-title { font-size: 26px; }
+      .hero-title::before { height: 26px; }
+      .tabs { padding-bottom: 12px; }
+      .tab-btn { font-size: 14px; padding: 10px 16px; }
+      footer { padding: 30px 0; }
+      .deco-image img { max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="position: relative;">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="kicker" id="hero-kicker"></div>
+        <h1 class="hero-title" id="hero-title"></h1>
+        <div class="hero-sub" id="hero-sub"></div>
+        <div class="chips" id="hero-chips"></div>
+      </div>
+      <div class="hero-emblem" id="hero-emblem"></div>
+    </section>
+
+    <nav class="tabs" id="tabs-container" role="tablist"></nav>
+
+    <div class="content-area" id="content-area"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footer-text"></p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="Увеличенное изображение">
+  </div>
+
+  <script>
+    const ICONS = {
+      brain: "🧠",
+      start: "🚦",
+      scenario: "🎯",
+      reports: "📊",
+      analytics: "🤝",
+      book: "📚",
+      shield: "🛡️",
+      camera: "📸",
+      palette: "🎨",
+      wand: "✨",
+      audio: "🎙️",
+      merge: "🔗",
+      chart: "📈",
+      excel: "📗",
+      code: "💻",
+      eye: "👁️",
+      target: "🎯",
+      bulb: "💡",
+      doc: "📄",
+      folder: "📁",
+      check: "✅",
+      rocket: "🚀",
+      path: "🛤️",
+      lock: "🔒",
+      puzzle: "🧩",
+      flow: "🌊",
+      network: "🕸️"
+    };
+
+    const PAL = {
+      start: "#0071e3",
+      scenario: "#34c759",
+      reports: "#ff9500",
+      analytics: "#af52de"
+    };
+
+    const MO = {
+      id: "psy",
+      title: "Социально-психологическая служба",
+      full: "Социально-психологическая служба",
+      sub: ["Социально-психологическая служба ЧОУ «Точка будущего»", "Страница каталога «Точка ИИ»"],
+      head: "Тимофеев Семён, Ильина Александра",
+      icon: "brain",
+      color: "#bf5af2",
+      colorDark: "#bf5af2",
+      chips: "Диагностика, отчёты, памятки"
+    };
+
+    const TABS = [
+      { id: "start", title: "С чего начать", emoji: "🚦" },
+      { id: "scenario", title: "Сценирование занятий", emoji: "🎯" },
+      { id: "reports", title: "Консолидация отчётов", emoji: "📊" },
+      { id: "analytics", title: "Анализ тестирований", emoji: "🤝" }
+    ];
+
+    const CONS = {
+      title: "Конструктор сценария классного занятия",
+      fields: [
+        { id: "topic", label: "Тема занятия", type: "text", placeholder: "Например: Профилактика буллинга или Управление эмоциями" },
+        { id: "direction", label: "Общее направление работы с классом", type: "checkbox", options: ["Сплочение коллектива", "Профилактика буллинга и конфликтов", "Эмоциональный интеллект и саморегуляция", "Профориентация и самоопределение", "Адаптация к новому этапу обучения", "Свой вариант"], customInput: true },
+        { id: "age", label: "Конкретный класс", type: "select", options: ["1 класс", "2 класс", "3 класс", "4 класс", "5 класс", "6 класс", "7 класс", "8 класс", "9 класс", "10 класс", "11 класс"] },
+        { id: "features", label: "Особенности класса (выберите все подходящие)", type: "checkbox", options: ["Есть случаи буллинга или изоляции", "Высокий уровень конфликтности", "Сниженное восприятие авторитета взрослого", "Высокая подвижность, нужны частые смены активности", "Низкая учебная мотивация", "Есть дети с ОВЗ или особыми образовательными потребностями", "Свой вариант"], customInput: true },
+        { id: "format", label: "Формат занятия", type: "select", options: ["Урок (35-40 мин)", "Психологический тренинг (80-90 мин)", "Серия занятий", "Отдельные игры и упражнения"] },
+        { id: "output", label: "Требуемый результат", type: "checkbox", options: ["Подробный сценарий с таймингом и репликами", "Структура для создания презентации", "Раздаточный материал (рабочие листы, карточки)", "Чек-лист для педагога по проведению", "Отдельный промт для генерации презентации в Gamma", "Свой вариант"], customInput: true },
+        { id: "slides_count", label: "Количество слайдов презентации (если нужна презентация)", type: "select", options: ["5–7 слайдов (короткая)", "8–10 слайдов (оптимальная)", "11–15 слайдов (развёрнутая)", "Более 15 слайдов (подробная)"] },
+        { id: "visual_style", label: "Визуальный стиль презентации", type: "select", options: ["Минималистичный и чистый", "Яркий и игровой (для младших классов)", "Деловой и строгий", "Спокойный и доверительный (для психологии)", "Свой вариант"], customInput: true }
+      ]
+    };
+
+    const CONTENT = {
+      start: [
+        {
+          icon: "brain",
+          title: "Введение и мини-словарь",
+          desc: "Социально-психологическая служба обеспечивает эмоциональное благополучие, безопасную среду и развитие мягких навыков (soft skills) у обучающихся. ИИ помогает автоматизировать рутину, чтобы сосредоточиться на живом общении.",
+          terms: [
+            ["Нейросеть", "Программа, имитирующая работу человеческого мозга для генерации текста, идей или анализа данных."],
+            ["Чат-бот", "Интерфейс для диалога с нейросетью, где вы пишете запрос, а система даёт развёрнутый ответ."],
+            ["Промт", "Текстовый запрос к нейросети. Чем точнее промт, тем качественнее результат."],
+            ["Генерация", "Процесс создания нейросетью нового контента (текста, структуры, кода) на основе вашего запроса."],
+            ["Сервис", "Готовая платформа или сайт (например, Qwen, Gamma), где работает нейросеть."]
+          ]
+        },
+        {
+          deco: "images/img-start-1.png",
+          caption: "Путь в мир ИИ начинается с первого шага"
+        },
+        {
+          icon: "bulb",
+          title: "3 правила хорошей просьбы к ИИ",
+          steps: [
+            "Контекст: Кто вы и для кого (например: «Я школьный психолог, готовлю занятие для 7 класса»).",
+            "Задача: Что именно сделать («Составь план на 45 минут с двумя интерактивными упражнениями»).",
+            "Ограничения: Пример или рамки («Избегай сложных терминов, не используй физические наказания в примерах»)."
+          ]
+        },
+        {
+          icon: "shield",
+          title: "Техника безопасности: 3 «нельзя»",
+          steps: [
+            "Нельзя загружать ФИО, оценки, фото и клинические диагнозы учеников в открытые нейросети.",
+            "Нельзя публиковать результаты индивидуальной диагностики без письменного согласия родителей (законных представителей).",
+            "Нельзя принимать итоговые решения (особенно диагностические) на основе вывода ИИ без проверки и интерпретации живым специалистом."
+          ]
+        },
+        {
+          deco: "images/img-start-2.png",
+          caption: "Безопасность данных — основа доверия"
+        },
+        {
+          icon: "folder",
+          title: "Регламенты",
+          links: [
+            { label: "Перейти в раздел «Безопасность» на главной странице", url: "https://mmmaslikov.github.io/point-ai/#safety", same: true }
+          ]
+        }
+      ],
+      scenario: [
+        {
+          type: "constructor",
+          title: "Конструктор сценария",
+          desc: "Заполните форму ниже, чтобы сгенерировать персонализированный промт для создания сценария занятия или презентации."
+        },
+        {
+          deco: "images/img-scenario.png",
+          caption: "Конструирование занятия как сборка пазла"
+        },
+        {
+          icon: "scenario",
+          title: "Промт: Сценарий классного занятия",
+          desc: "Развёрнутое техническое задание для генерации методически грамотного сценария с учётом возраста и особенностей группы.",
+          prompt: `Ты — опытный школьный психолог и методист. Твоя задача — разработать сценарий классного занятия.
+
+Входные данные:
+- Тема: {topic}
+- Направление: {direction}
+- Конкретный класс: {age}
+- Особенности класса: {features}
+- Формат: {format}
+
+Требования:
+1. Опирайся преимущественно на научно обоснованные подходы в психологии (возрастная психология, деятельностный подход, элементы КПТ или SEL-программ).
+2. КРИТИЧЕСКИ ВАЖНО: учитывай возрастные психологические особенности детей именно указанного класса. При этом опирайся на самые свежие и актуальные научные данные (исследования последних 5–7 лет), поскольку в современной психологии развития признано, что возрастные нормы в последние годы существенно смещаются: дети раньше осваивают цифровую среду, но позже формируют устойчивые социальные навыки, меняется динамика подросткового кризиса, смещаются сроки формирования самосознания и т.д. Не используй устаревшие нормативы из учебников 1990–2000-х годов как единственную опору.
+3. Учитывай указанные особенности класса при выборе упражнений и формулировках.
+4. Структура результата:
+   - Цель и задачи занятия (в терминах деятельности обучающихся).
+   - Необходимые материалы и подготовка пространства.
+   - Поэтапный сценарий с таймингом (Введение/разминка, Основная часть, Рефлексия).
+   - Рекомендации для педагога по модерации сложных моментов.
+
+Что добавить в конце: Краткий чек-лист для самопроверки педагога перед проведением занятия.`,
+          links: [
+            { label: "Открыть Qwen для генерации сценария", url: "https://chat.qwenlm.ai/" }
+          ]
+        },
+        {
+          icon: "scenario",
+          title: "Промт: Структура для презентации",
+          desc: "Используйте этот промт после получения сценария, чтобы подготовить данные для визуализации в Gamma. Учитывает принципы UI/UX и возрастные особенности восприятия.",
+          prompt: `Ты — эксперт по визуальному оформлению образовательного контента с глубоким пониманием UI/UX-дизайна и возрастной психологии восприятия. На основе предоставленного сценария занятия создай подробную структуру для генерации презентации в нейросети (например, Gamma).
+
+Входные данные: 
+- Сценарий занятия: [ВСТАВЬТЕ ПОЛУЧЕННЫЙ СЦЕНАРИЙ ЗАНЯТИЯ]
+- Целевая аудитория: [УКАЖИТЕ КЛАСС / ВОЗРАСТ]
+- Количество слайдов: [УКАЖИТЕ]
+- Визуальный стиль: [УКАЖИТЕ]
+
+ОБЯЗАТЕЛЬНЫЕ ТРЕБОВАНИЯ К ДИЗАЙНУ И ПОДАЧЕ (учитывать ВСЕГДА):
+1. ВОЗРАСТНЫЕ ОСОБЕННОСТИ ВОСПРИЯТИЯ:
+   - Для 1–4 классов: крупные шрифты, минимум текста, яркие иллюстрации, игровые элементы, один ключевой образ на слайд.
+   - Для 5–9 классов: баланс текста и визуала, использование мемов и актуальных образов, интерактивные элементы (вопросы, задания).
+   - Для 10–11 классов: более взрослый дизайн, инфографика, схемы, ссылки на источники, уважительный тон без «детскости».
+2. ПРИНЦИПЫ UI/UX И ГРАМОТНОГО ДИЗАЙНА:
+   - Чёткая визуальная иерархия: заголовок → ключевой тезис → поддержка.
+   - Не более 30–40 слов текста на слайде.
+   - Высокая контрастность текста и фона (учитывать чтение с последних парт).
+   - Шрифты не менее 24 pt для основного текста, не менее 36 pt для заголовков.
+   - Единый стиль оформления всех слайдов (цвета, шрифты, отступы).
+   - Использование визуальных метафор и качественной графики вместо клипарта.
+   - Пустое пространство как элемент дизайна (не перегружать слайды).
+3. СТРУКТУРА РЕЗУЛЬТАТА:
+   - Разбей содержание на указанное количество логических слайдов.
+   - Для каждого слайда укажи:
+     * Заголовок.
+     * Ключевой текст (тезисы, не более 30–40 слов).
+     * Визуальную подсказку для ИИ (какое изображение, иконку, схему или инфографику сгенерировать).
+     * Примечание по подаче (как этот слайд лучше объяснить с учётом возраста).
+
+Сохраняй единый, спокойный и доверительный визуальный стиль, подходящий для школьной психологии.`,
+          links: [
+            { label: "Открыть Gamma для создания презентации", url: "https://gamma.app/" }
+          ]
+        }
+      ],
+      reports: [
+        {
+          icon: "reports",
+          title: "Алгоритм консолидации отчётов",
+          desc: "Пошаговая инструкция по поддержанию актуальности документов рабочей группы с помощью ИИ.",
+          steps: [
+            "Шаг 1: Загрузите в Qwen аудиозапись (или транскрипцию) и материалы первой встречи с Промтом №1 (Анализ одной встречи).",
+            "Шаг 2: Сохраните полученный структурированный отчёт.",
+            "Шаг 3: На следующей встрече загрузите новые материалы и предыдущий отчёт с Промтом №2 (Консолидация).",
+            "Шаг 4: Получите обновлённый документ, где чётко видна динамика, выполненные задачи и новые нерешённые вопросы."
+          ]
+        },
+        {
+          deco: "images/img-reports.png",
+          caption: "Поток данных: от разрозненных материалов к единому документу"
+        },
+        {
+          icon: "reports",
+          title: "Промт №1: Анализ одной встречи",
+          desc: "Для извлечения ключевых данных из транскрипции или протокола одного заседания.",
+          prompt: `Ты — аналитический помощник руководителя рабочей группы. Проанализируй предоставленный текст/транскрипцию встречи.
+
+Входные данные: [ВСТАВЬТЕ ТЕКСТ ИЛИ ТРАНСКРИПЦИЮ]
+
+Структура результата:
+1. Принятые решения.
+2. Поставленные цели и задачи.
+3. Ответственные лица и сроки.
+4. Новые идеи и предложения, требующие обсуждения.
+
+Требования: Будь краток, используй маркированные списки, выделяй ключевые имена и даты жирным шрифтом. Не добавляй информацию, которой не было в тексте.`,
+          links: [
+            { label: "Открыть Qwen", url: "https://chat.qwenlm.ai/" }
+          ]
+        },
+        {
+          icon: "reports",
+          title: "Промт №2: Итоговая консолидация",
+          desc: "Для объединения нескольких отчётов в единый актуальный документ.",
+          prompt: `Ты — проектный менеджер. Твоя задача — обновить сводный отчёт рабочей группы.
+
+Входные данные: 
+1. Предыдущий сводный отчёт: [ВСТАВИТЬ ТЕКСТ]
+2. Новые материалы/транскрипции последней встречи: [ВСТАВИТЬ ТЕКСТ]
+
+Структура результата:
+1. Актуализированный список выполненных задач (со статусом).
+2. Новые принятые решения.
+3. Нерешённые вопросы и блокирующие факторы.
+4. План действий на следующий период.
+
+Требования: Чётко указывай, что изменилось по сравнению с предыдущим отчётом. Используй профессиональный, лаконичный стиль.`,
+          links: [
+            { label: "Открыть Qwen", url: "https://chat.qwenlm.ai/" }
+          ]
+        }
+      ],
+      analytics: [
+        {
+          icon: "analytics",
+          title: "Промт: Анализ одной методики",
+          desc: "Как это делать: откройте Qwen, переключитесь в режим «Агент», загрузите файл с результатами + описание методики. На выходе — Markdown-таблица для Excel и рекомендации.",
+          mode: "Агент",
+          prompt: `Ты — эксперт-психодиагност. Твоя задача — проанализировать результаты диагностики.
+
+ВАЖНЫЕ ПРАВИЛА РАБОТЫ:
+1. Прежде чем приступать к реализации задачи, задай мне уточняющие вопросы, если это необходимо для эффективного выполнения.
+2. Полагайся строго только на те данные, которые я прикрепил. Если чего-то не хватает (например, описания методики, ключей, нормативов, текста рекомендаций или описания показателей) — запроси у меня необходимые файлы или текст перед началом анализа. Не генерируй данные самостоятельно.
+3. Если для эффективного выполнения задачи есть необходимость обращаться к внешним источникам, используй ТОЛЬКО самые проверенные и надёжные источники психологической информации. Перед любым таким обращением всегда спрашивай у меня разрешение.
+4. Для выполнения этой задачи ОБЯЗАТЕЛЬНО используй режим Агента (Agent mode / Code Interpreter) в Qwen — только он позволяет читать загруженные файлы и строить таблицы по ним.
+
+Входные данные: 
+1. Описание методики (с ключами и нормами): [ВСТАВИТЬ или загрузить файл]
+2. Сырые данные ученика/класса: [ВСТАВИТЬ или загрузить файл]
+
+Требования к результату:
+1. Перед формулированием выводов добавь шаги внутренней проверки:
+   - Шаг 1: Проверь соответствие сырых данных ключам интерпретации.
+   - Шаг 2: Убедись, что учтены возрастные нормы и пол респондента.
+   - Шаг 3: Проверь наличие внутренних противоречий в ответах (шкалы лжи, противоречивые ответы).
+2. Только после успешной проверки выдай результат в формате Markdown-таблицы (для удобного копирования в Excel) со столбцами: 'Показатель', 'Сырые данные', 'Обработанные данные (уровень/балл)', 'Интерпретация'.
+3. После таблицы дай текстовые рекомендации и описание диаграммы, которую стоит построить для визуализации.
+
+Запрещено: Ставить медицинские или психиатрические диагнозы. Используй корректный, этичный профессиональный язык.`,
+          links: [
+            { label: "Открыть Qwen", url: "https://chat.qwenlm.ai/" }
+          ]
+        },
+        {
+          deco: "images/img-analytics-1.png",
+          caption: "Визуализация данных: от сырых чисел к понятным диаграммам"
+        },
+        {
+          icon: "analytics",
+          title: "Промт: Анализ группы методик (комплексная диагностика)",
+          desc: "Для перекрестного анализа результатов нескольких методик. Выявляет противоречия и подтвержденные тенденции между инструментами.",
+          mode: "Агент",
+          prompt: `Ты — эксперт-психодиагност. Твоя задача — провести перекрёстный анализ результатов комплексной диагностики по нескольким методикам.
+
+ВАЖНЫЕ ПРАВИЛА РАБОТЫ:
+1. Прежде чем приступать к реализации задачи, задай мне уточняющие вопросы, если это необходимо для эффективного выполнения.
+2. Полагайся строго только на те данные, которые я прикрепил. Если чего-то не хватает (например, описания методик, ключей, нормативов, текста рекомендаций или описания показателей) — запроси у меня необходимые файлы или текст перед началом анализа. Не генерируй данные самостоятельно.
+3. Если для эффективного выполнения задачи есть необходимость обращаться к внешним источникам, используй ТОЛЬКО самые проверенные и надёжные источники психологической информации. Перед любым таким обращением всегда спрашивай у меня разрешение.
+4. Для выполнения этой задачи ОБЯЗАТЕЛЬНО используй режим Агента (Agent mode / Code Interpreter) в Qwen — только он позволяет читать загруженные файлы и строить таблицы по ним.
+
+Входные данные: 
+1. Описания методик (с ключами и нормами): [ВСТАВИТЬ или загрузить файл]
+2. Сводные сырые данные ученика/класса по всем методикам: [ВСТАВИТЬ или загрузить файл]
+
+Требования к результату:
+1. Перед формулированием выводов добавь шаги внутренней проверки:
+   - Шаг 1: Проверь полноту данных по всем заявленным методикам.
+   - Шаг 2: Сопоставь шкалы разных методик на предмет логических противоречий или взаимного подтверждения тенденций.
+2. Выдай результат в формате сводной Markdown-таблицы (для удобного копирования в Excel), где отражены ключевые показатели по каждой методике и общий интегративный вывод.
+3. После таблицы дай текстовые рекомендации и описание диаграмм (например, лепестковая диаграмма или профиль), которые стоит построить для наглядности.
+
+Запрещено: Ставить медицинские или психиатрические диагнозы. Используй корректный, этичный профессиональный язык.`,
+          links: [
+            { label: "Открыть Qwen", url: "https://chat.qwenlm.ai/" }
+          ]
+        },
+        {
+          deco: "images/img-analytics-2.png",
+          caption: "Сеть связей: комплексный взгляд на данные"
+        },
+        {
+          icon: "analytics",
+          title: "Промт: Генерация кода для визуализации (Артефакт)",
+          desc: "Создаёт готовую интерактивную HTML-страницу для просмотра результатов по ученику и по классу.",
+          mode: "Артефакт",
+          prompt: `Ты — senior frontend-разработчик и аналитик данных. Сгенерируй полный, готовый к запуску HTML-файл (с встроенными CSS и JS, используй Chart.js через CDN), который визуализирует результаты психодиагностики.
+
+ВАЖНО: Для выполнения этой задачи ОБЯЗАТЕЛЬНО используй режим Артефакта (Artifacts) в Qwen — это позволит сразу получить готовый HTML-файл с предпросмотром, который можно скачать и открыть в браузере.
+
+Требования к странице:
+1. Вверху страницы: выпадающий список или кликабельные номера/коды обучающихся.
+2. При выборе обучающегося: отображается панель с выраженностью показателей по всем проведённым методикам (радарная диаграмма или бары), текстовое описание результатов с опорой на методики и общие рекомендации.
+3. Отдельная кнопка/вкладка «Результаты класса»: при нажатии показывает агрегированные данные по классу в виде столбчатых диаграмм (распределение по уровням: низкий, средний, высокий).
+4. Дизайн: чистый, профессиональный, в спокойных тонах (синий/зелёный), адаптивный для мобильных устройств.
+
+Входные данные для шаблона: [ВСТАВЬТЕ НАЗВАНИЯ МЕТОДИК И ПРИМЕРЫ ДАННЫХ]`,
+          links: [
+            { label: "Открыть Qwen", url: "https://chat.qwenlm.ai/" }
+          ]
+        }
+      ]
+    };
+
+    let currentTab = TABS[0].id;
+
+    function init() {
+      if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      
+      document.getElementById('hero-kicker').textContent = MO.sub[0];
+      document.getElementById('hero-title').textContent = MO.title;
+      document.getElementById('hero-sub').innerHTML = MO.sub[1] + "<br>Кураторы: " + MO.head;
+      document.getElementById('hero-emblem').textContent = ICONS[MO.icon] || "🧠";
+      
+      const chipsContainer = document.getElementById('hero-chips');
+      MO.chips.split(',').forEach(chip => {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.textContent = chip.trim();
+        chipsContainer.appendChild(span);
+      });
+
+      document.getElementById('footer-text').innerHTML = `© ${new Date().getFullYear()} ЧОУ «Точка будущего»<br>Каталог «Точка ИИ»`;
+
+      renderTabs();
+      
+      const hash = window.location.hash.replace('#', '');
+      if (TABS.find(t => t.id === hash)) {
+        currentTab = hash;
+      }
+      switchTab(currentTab);
+
+      window.addEventListener('hashchange', () => {
+        const newHash = window.location.hash.replace('#', '');
+        if (TABS.find(t => t.id === newHash)) {
+          switchTab(newHash);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const idx = TABS.findIndex(t => t.id === currentTab);
+          if (e.key === 'ArrowRight' && idx < TABS.length - 1) switchTab(TABS[idx + 1].id);
+          if (e.key === 'ArrowLeft' && idx > 0) switchTab(TABS[idx - 1].id);
+        }
+      });
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      container.innerHTML = '';
+      TABS.forEach(tab => {
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${tab.id === currentTab ? 'active' : ''}`;
+        btn.textContent = `${tab.emoji} ${tab.title}`;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', tab.id === currentTab);
+        btn.onclick = () => switchTab(tab.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      window.location.hash = tabId;
+      renderTabs();
+      
+      const contentArea = document.getElementById('content-area');
+      contentArea.innerHTML = '';
+      
+      const tabColor = PAL[tabId] || MO.color;
+      document.documentElement.style.setProperty('--tab-color', tabColor);
+
+      const items = CONTENT[tabId] || [];
+      items.forEach(item => {
+        if (item.type === 'constructor') {
+          contentArea.appendChild(consBlock(item));
+        } else {
+          contentArea.appendChild(cardBlock(item, tabColor));
+        }
+      });
+    }
+
+    function getServiceName(url) {
+      if (!url) return 'Открыть';
+      if (url.includes('qwen')) return 'Открыть в Qwen';
+      if (url.includes('gamma')) return 'Открыть в Gamma';
+      return 'Открыть';
+    }
+
+    function cardBlock(item, color) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.borderTopColor = color;
+
+      if (item.deco) {
+        const decoDiv = document.createElement('div');
+        decoDiv.className = 'deco-image';
+        const img = document.createElement('img');
+        img.src = item.deco;
+        img.alt = item.caption || '';
+        img.onclick = () => openLightbox(item.deco);
+        decoDiv.appendChild(img);
+        if (item.caption) {
+          const cap = document.createElement('div');
+          cap.className = 'deco-caption';
+          cap.textContent = item.caption;
+          decoDiv.appendChild(cap);
+        }
+        card.appendChild(decoDiv);
+        return card;
+      }
+
+      if (item.title) {
+        const title = document.createElement('div');
+        title.className = 'card-title';
+        title.innerHTML = `${ICONS[item.icon] || ''} ${item.title}`;
+        if (item.mode) {
+          title.innerHTML += `<span class="mode-badge">Режим: ${item.mode}</span>`;
+        }
+        card.appendChild(title);
+      }
+
+      if (item.desc) {
+        const desc = document.createElement('div');
+        desc.className = 'card-desc';
+        desc.textContent = item.desc;
+        card.appendChild(desc);
+      }
+
+      if (item.steps) {
+        const ol = document.createElement('ol');
+        ol.className = 'steps';
+        item.steps.forEach(step => {
+          const li = document.createElement('li');
+          li.textContent = step;
+          ol.appendChild(li);
+        });
+        card.appendChild(ol);
+      }
+
+      if (item.terms) {
+        const grid = document.createElement('div');
+        grid.className = 'terms-grid';
+        item.terms.forEach(([term, def]) => {
+          const div = document.createElement('div');
+          div.className = 'term-item';
+          div.innerHTML = `<div class="term-title">${term}</div><div class="term-def">${def}</div>`;
+          grid.appendChild(div);
+        });
+        card.appendChild(grid);
+      }
+
+      if (item.links && !item.prompt) {
+        const linksDiv = document.createElement('div');
+        linksDiv.className = 'links-list';
+        item.links.forEach(link => {
+          const a = document.createElement('a');
+          a.className = 'link-btn';
+          a.textContent = link.label;
+          a.href = link.url;
+          if (!link.same) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          linksDiv.appendChild(a);
+        });
+        card.appendChild(linksDiv);
+      }
+
+      if (item.prompt) {
+        const promptBlock = document.createElement('div');
+        promptBlock.className = 'prompt-block';
+        
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'prompt-toggle';
+        toggleBtn.innerHTML = '📋 Показать промт';
+        toggleBtn.onclick = () => {
+          const content = promptBlock.querySelector('.prompt-content');
+          content.classList.toggle('open');
+          toggleBtn.innerHTML = content.classList.contains('open') ? '🔼 Скрыть промт' : '📋 Показать промт';
+        };
+
+        const content = document.createElement('div');
+        content.className = 'prompt-content';
+        content.textContent = item.prompt;
+
+        const actions = document.createElement('div');
+        actions.className = 'prompt-actions';
+        
+        const copyBtn = document.createElement('button');
+        copyBtn.textContent = '📋 Скопировать промт';
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(item.prompt);
+          copyBtn.textContent = '✓ Скопировано!';
+          setTimeout(() => copyBtn.textContent = '📋 Скопировать промт', 2000);
+        };
+        actions.appendChild(copyBtn);
+
+        if (item.links) {
+          item.links.forEach(link => {
+            const btn = document.createElement('button');
+            btn.className = 'primary-service';
+            btn.textContent = getServiceName(link.url);
+            btn.onclick = () => window.open(link.url, '_blank');
+            actions.appendChild(btn);
+          });
+        }
+
+        promptBlock.appendChild(toggleBtn);
+        promptBlock.appendChild(content);
+        promptBlock.appendChild(actions);
+        card.appendChild(promptBlock);
+      }
+
+      return card;
+    }
+
+    function consBlock(meta) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      
+      const title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = meta.title;
+      card.appendChild(title);
+
+      if (meta.desc) {
+        const desc = document.createElement('div');
+        desc.className = 'card-desc';
+        desc.textContent = meta.desc;
+        card.appendChild(desc);
+      }
+
+      const form = document.createElement('div');
+      form.className = 'cons-form';
+      form.id = 'cons-form';
+
+      CONS.fields.forEach(field => {
+        const fieldDiv = document.createElement('div');
+        fieldDiv.className = 'cons-field';
+        
+        const label = document.createElement('label');
+        label.textContent = field.label;
+        fieldDiv.appendChild(label);
+
+        if (field.type === 'text') {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.id = `cons-${field.id}`;
+          input.placeholder = field.placeholder || '';
+          fieldDiv.appendChild(input);
+        } else if (field.type === 'select') {
+          const select = document.createElement('select');
+          select.id = `cons-${field.id}`;
+          field.options.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt;
+            option.textContent = opt;
+            select.appendChild(option);
+          });
+          fieldDiv.appendChild(select);
+        } else if (field.type === 'checkbox') {
+          const group = document.createElement('div');
+          group.className = 'checkbox-group';
+          field.options.forEach(opt => {
+            const lbl = document.createElement('label');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.value = opt;
+            cb.className = `cons-cb-${field.id}`;
+            cb.onchange = () => {
+              if (opt === "Свой вариант" && field.customInput) {
+                const customInput = document.getElementById(`cons-custom-${field.id}`);
+                if (customInput) customInput.style.display = cb.checked ? 'block' : 'none';
+              }
+            };
+            lbl.appendChild(cb);
+            lbl.appendChild(document.createTextNode(' ' + opt));
+            group.appendChild(lbl);
+          });
+          fieldDiv.appendChild(group);
+          
+          if (field.customInput) {
+            const customInput = document.createElement('input');
+            customInput.type = 'text';
+            customInput.id = `cons-custom-${field.id}`;
+            customInput.style.display = 'none';
+            customInput.style.marginTop = '8px';
+            customInput.placeholder = 'Опишите свой вариант...';
+            fieldDiv.appendChild(customInput);
+          }
+        }
+
+        form.appendChild(fieldDiv);
+      });
+
+      const generateBtn = document.createElement('button');
+      generateBtn.className = 'cons-generate';
+      generateBtn.textContent = 'Сгенерировать промт';
+      generateBtn.onclick = () => {
+        let promptText = `Сгенерируй материал на основе следующих параметров:\n\n`;
+        CONS.fields.forEach(field => {
+          if (field.type === 'checkbox') {
+            const checked = Array.from(document.querySelectorAll(`.cons-cb-${field.id}`))
+              .filter(cb => cb.checked).map(cb => cb.value);
+            
+            const customVal = document.getElementById(`cons-custom-${field.id}`)?.value.trim();
+            const finalChecked = checked.map(val => val === "Свой вариант" && customVal ? `Свой вариант: ${customVal}` : val);
+            
+            if (finalChecked.length > 0) {
+              promptText += `- ${field.label}: ${finalChecked.join(', ')}\n`;
+            }
+          } else {
+            const val = document.getElementById(`cons-${field.id}`).value;
+            if (val) promptText += `- ${field.label}: ${val}\n`;
+          }
+        });
+        promptText += `\nТребования: Опирайся преимущественно на научно обоснованные подходы в психологии. Учитывай актуальные возрастные особенности (с опорой на свежие исследования последних 5–7 лет, так как возрастные нормы в последние годы существенно смещаются). При создании презентации следуй принципам UI/UX и учитывай возрастные особенности восприятия информации. Структурируй ответ четко и понятно.\n\nСсылка для работы: https://chat.qwenlm.ai/`;
+        
+        const existingPrompt = card.querySelector('.prompt-content');
+        const existingActions = card.querySelector('.prompt-actions');
+        const existingToggle = card.querySelector('.prompt-toggle');
+        if (existingPrompt) existingPrompt.remove();
+        if (existingActions) existingActions.remove();
+        if (existingToggle) existingToggle.remove();
+
+        const promptBlock = document.createElement('div');
+        promptBlock.className = 'prompt-block';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'prompt-toggle';
+        toggleBtn.innerHTML = '📋 Показать промт';
+        toggleBtn.onclick = () => {
+          const content = promptBlock.querySelector('.prompt-content');
+          content.classList.toggle('open');
+          toggleBtn.innerHTML = content.classList.contains('open') ? '🔼 Скрыть промт' : '📋 Показать промт';
+        };
+
+        const content = document.createElement('div');
+        content.className = 'prompt-content open';
+        content.textContent = promptText;
+
+        const actions = document.createElement('div');
+        actions.className = 'prompt-actions';
+        
+        const copyBtn = document.createElement('button');
+        copyBtn.textContent = '📋 Скопировать промт';
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(promptText);
+          copyBtn.textContent = '✓ Скопировано!';
+          setTimeout(() => copyBtn.textContent = '📋 Скопировать промт', 2000);
+        };
+        actions.appendChild(copyBtn);
+
+        const qwenBtn = document.createElement('button');
+        qwenBtn.className = 'primary-service';
+        qwenBtn.textContent = 'Открыть в Qwen';
+        qwenBtn.onclick = () => window.open('https://chat.qwenlm.ai/', '_blank');
+        actions.appendChild(qwenBtn);
+
+        promptBlock.appendChild(toggleBtn);
+        promptBlock.appendChild(content);
+        promptBlock.appendChild(actions);
+        card.appendChild(promptBlock);
+      };
+
+      card.appendChild(form);
+      return card;
+    }
+
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src; 
+      img.alt = src;
+      lb.classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
