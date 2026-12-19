@@ -21,6 +21,7 @@ CSS и функции-движок не переписывайте.
 --radius:24px; --shadow:0 12px 34px rgba(0,0,0,.10);
 --nav-h:64px; --pad:clamp(20px,4vw,48px); --wrap:1320px; --zoom:1;
 --sb-track:#e6e6e6; --sb-thumb:#c7c7cc; --sb-hover:#a1a1a6;
+--gap:20px;
 }
 @media (min-width:1800px){:root{--zoom:1.25}}
 @media (min-width:2300px){:root{--zoom:1.5}}
@@ -60,6 +61,9 @@ font:inherit;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
 .btn.ghost:hover{color:var(--acc);border-color:var(--acc);background:transparent}
+.btn.sm{min-height:40px;padding:9px 18px;font-size:14px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none!important;filter:grayscale(.35)}
+.btn[disabled]:hover{background:color-mix(in srgb,var(--acc) 13%,transparent);transform:none}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:980px;background:rgba(255,255,255,.08);
 border:1px solid rgba(255,255,255,.22);font-size:14px;color:rgba(255,255,255,.88);font-weight:500}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -131,7 +135,7 @@ color:var(--tab);box-shadow:inset 0 -3px 0 var(--tab)}
 text-align:justify;hyphens:auto;
 margin:0 0 clamp(20px,3vw,32px);padding:18px 22px;border-left:4px solid var(--acc);
 background:color-mix(in srgb,var(--acc) 6%,var(--surface));border-radius:0 14px 14px 0}
-.mgrid{display:grid;gap:16px;grid-template-columns:1fr}
+.mgrid{display:grid;gap:16px;grid-template-columns:1fr;margin:0}
 .mcard{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:14px;border-top:4px solid var(--acc)}
 .m-head{display:flex;align-items:center;gap:14px}
 .m-head .mi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;
@@ -186,9 +190,9 @@ font:inherit;font-size:14px;font-weight:700;color:var(--acc);background:none;bor
 font-family:inherit;font-size:15px;line-height:1.65;white-space:pre-wrap;color:var(--text)}
 .p-actions{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:6px}
 /* CONS */
-.cons{padding:clamp(20px,2.4vw,30px);margin:0 0 20px;display:grid;gap:16px;border-top:4px solid var(--acc)}
-.cons-title{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}
-.cons-title .ci2{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+.cons{padding:clamp(20px,2.4vw,30px);margin:0;display:grid;gap:16px;border-top:4px solid var(--acc)}
+.cons-title{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;flex-wrap:wrap}
+.cons-title .ci2{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
 background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
 .cons-title .ci2 svg{width:22px;height:22px}
 .cons-grid{display:grid;gap:12px;grid-template-columns:1fr}
@@ -210,7 +214,7 @@ min-height:32px;line-height:1.2;text-transform:none;letter-spacing:0}
 .cons-checks .chk:has(input:checked){border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc)}
 .cons-out{margin:0;padding:16px 18px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
 font-family:inherit;font-size:15px;line-height:1.65;white-space:pre-wrap;color:var(--text)}
-.cons-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cons-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* FOOTER */
 .footer{background:var(--charcoal);color:#fff;padding:clamp(40px,5vw,64px) 0}
 .footer-in{display:grid;gap:16px;justify-items:center;text-align:center}
@@ -257,25 +261,28 @@ html{scroll-behavior:auto}
 }
 /* ===== ТОЧЕЧНЫЕ ПРАВКИ ПОД СЛУЖБУ (в токенах шаблона) ===== */
 [hidden]{display:none!important}
-/* вкладки тянутся по ширине ряда и переносятся парами на узких экранах */
 .tabs{display:flex;flex-wrap:wrap}
 .tab-btn{flex:1 1 0;min-width:150px}
 @media (max-width:700px){.tab-btn{flex:1 1 46%;min-width:0}}
-/* компактная высота картинок */
 .shot-frame{max-height:320px}
 .shot-frame img{object-position:center}
 @media (max-width:700px){.shot-frame{max-height:210px}}
 .mcard-deco{padding:14px;gap:0}
-/* описание вкладки: назначение + что можно сделать */
 .panel-intro{display:grid;gap:14px}
 .panel-intro>p{font:inherit;color:inherit}
 .intro-can{list-style:none;margin:0;padding:14px 0 0;border-top:1px dashed color-mix(in srgb,var(--acc) 35%,var(--line));
 display:grid;gap:9px 26px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));text-align:left;hyphens:none}
 .intro-can li{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.45;color:var(--muted)}
 .intro-can svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--acc)}
-/* бейдж режима */
 .m-badge{margin-left:auto;flex:none;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
 color:#fff;background:var(--acc);padding:5px 11px;border-radius:980px;white-space:nowrap}
+.m-badge.warn{background:#c93400}
+[data-theme="dark"] .m-badge.warn{background:#ff9f0a;color:#232120}
+.m-badge.ok{background:#248a3d}
+[data-theme="dark"] .m-badge.ok{background:#30d158;color:#232120}
+/* единый вертикальный ритм: блоки не слипаются */
+.flow{display:grid;gap:var(--gap);margin:var(--gap) 0}
+.flow>.cons{margin:0}
 /* конструктор */
 .cons-lead{color:var(--muted);font-size:15px;margin:-4px 0 0}
 .cons-meter{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;
@@ -311,10 +318,9 @@ background:var(--surface);border:1px dashed var(--line)}
 .cons-out{max-height:460px;overflow:auto}
 .cons-hint{font-size:13px;font-weight:700;color:#c93400;align-self:center}
 [data-theme="dark"] .cons-hint{color:#ff9f0a}
-.flash{animation:flash .55s ease}
-@keyframes flash{0%{background:color-mix(in srgb,var(--acc) 16%,var(--surface-2))}100%{background:var(--surface-2)}}
-/* значок перехода к промту презентации: виден только при выбранном пункте */
-.chk-row{display:inline-flex;align-items:center;gap:5px;max-width:100%}
+.flash{animation:flash .6s ease}
+@keyframes flash{0%{background:color-mix(in srgb,var(--acc) 18%,var(--surface-2))}100%{background:var(--surface-2)}}
+.chk-row{display:inline-flex;align-items:center;gap:5px;max-width:100%;border-radius:9px}
 .chk-jump{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;cursor:pointer;padding:0;
 border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));
 background:color-mix(in srgb,var(--acc) 14%,var(--surface));color:var(--acc);
@@ -324,7 +330,6 @@ transition:background .18s,transform .18s,border-color .18s}
 .chk-jump svg{width:15px;height:15px}
 .chk-jump.pop{animation:jumpIn .3s cubic-bezier(.2,.8,.3,1)}
 @keyframes jumpIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-/* «Свой вариант»: выделение и поле ввода в цвет вкладки */
 .cons input.custom{display:none;margin-top:4px;font:inherit;font-size:14px;color:var(--text);
 background:color-mix(in srgb,var(--acc) 7%,var(--surface));
 border:1px solid var(--acc);border-radius:10px;padding:9px 12px;min-height:42px;width:100%;
@@ -338,9 +343,31 @@ background:color-mix(in srgb,var(--acc) 7%,var(--surface));
 box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
 .cons .field select.is-custom:focus{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
 .cons .cons-checks .chk.chk-custom:has(input:checked){border-color:var(--acc);color:var(--acc);
-background:color-mix(in srgb,var(--acc) 12%,var(--surface));
-box-shadow:0 0 0 1px var(--acc)}
+background:color-mix(in srgb,var(--acc) 12%,var(--surface));box-shadow:0 0 0 1px var(--acc)}
 .cons .cons-checks .chk.chk-custom:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.step-in{animation:stepIn .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* карточка сценария */
+.scen-area{width:100%;min-height:230px;resize:vertical;font:inherit;font-size:14.5px;line-height:1.6;
+color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scen-area:focus{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px;border-color:var(--acc)}
+.scen-area.ready{border-color:#248a3d;box-shadow:0 0 0 1px color-mix(in srgb,#248a3d 35%,transparent)}
+[data-theme="dark"] .scen-area.ready{border-color:#30d158;box-shadow:0 0 0 1px color-mix(in srgb,#30d158 35%,transparent)}
+.scen-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12.5px;color:var(--muted)}
+.scen-meta b{color:var(--text);font-weight:700}
+.scen-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;
+border:1px solid color-mix(in srgb,#c93400 40%,var(--line));background:color-mix(in srgb,#ff9f0a 9%,var(--surface-2));color:var(--text)}
+.scen-note.ok{border-color:color-mix(in srgb,#248a3d 40%,var(--line));background:color-mix(in srgb,#30d158 9%,var(--surface-2))}
+.scen-note>svg{width:18px;height:18px;flex:none;margin-top:1px;color:#c93400}
+.scen-note.ok>svg{color:#248a3d}
+[data-theme="dark"] .scen-note>svg{color:#ff9f0a}
+[data-theme="dark"] .scen-note.ok>svg{color:#30d158}
+.scen-note .btn{margin-left:auto;flex:none}
+@media (max-width:620px){.scen-note{flex-wrap:wrap}.scen-note .btn{margin-left:0;width:100%}}
+.scen-count{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:980px}
+.scen-count.ok{color:#fff;background:#248a3d;border-color:#248a3d}
+[data-theme="dark"] .scen-count.ok{color:#232120;background:#30d158;border-color:#30d158}
 </style>
 </head>
 <body>
@@ -363,6 +390,211 @@ color:"#bf5af2",
 colorDark:"#bf5af2",
 chips:"Диагностика, отчёты, памятки"
 };
+/* ===== Встроенные иллюстрации в палитре страницы ===== */
+const ART={
+"img-start-path.png":`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="pB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#248a3d"/><stop offset=".3" stop-color="#30d158"/><stop offset=".62" stop-color="#f2f2f2"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="pG" cx=".5" cy=".42" r=".46"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<linearGradient id="pR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#248a3d"/><stop offset=".5" stop-color="#30d158"/><stop offset="1" stop-color="#30d158" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#pB)"/>
+<ellipse cx="800" cy="420" rx="700" ry="400" fill="url(#pG)"/>
+<g fill="url(#pR)">
+<polygon points="380,1000 1220,1000 1130,880 470,880" opacity=".95"/>
+<polygon points="470,880 1130,880 1055,780 545,780" opacity=".82"/>
+<polygon points="545,780 1055,780 995,700 605,700" opacity=".7"/>
+<polygon points="605,700 995,700 948,635 652,635" opacity=".58"/>
+<polygon points="652,635 948,635 910,580 690,580" opacity=".47"/>
+<polygon points="690,580 910,580 882,535 718,535" opacity=".38"/>
+<polygon points="718,535 882,535 860,498 740,498" opacity=".3"/>
+<polygon points="740,498 860,498 843,468 757,468" opacity=".23"/>
+<polygon points="757,468 843,468 830,444 770,444" opacity=".17"/>
+<polygon points="770,444 830,444 821,425 779,425" opacity=".12"/>
+</g>
+<g fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2"><path d="M470 880h660"/><path d="M605 700h390"/><path d="M690 580h220"/></g>
+<g fill="#0071e3">
+<polygon points="648,296 700,272 688,328" opacity=".42"/><polygon points="1012,690 1108,650 1082,762" opacity=".26"/>
+<circle cx="1122" cy="330" r="34" opacity=".16"/><rect x="742" y="428" width="86" height="30" rx="10" opacity=".2"/><circle cx="905" cy="722" r="52" opacity=".13"/>
+</g>
+<g fill="#248a3d">
+<polygon points="536,930 620,904 598,976" opacity=".3"/><circle cx="1244" cy="742" r="42" opacity=".2"/>
+<circle cx="1332" cy="772" r="16" opacity=".26"/><rect x="1168" y="440" width="52" height="76" rx="12" opacity=".16" transform="rotate(24 1194 478)"/>
+</g>
+<g fill="#0071a4"><circle cx="452" cy="352" r="13" opacity=".3"/><polygon points="1290,540 1340,520 1330,580" opacity=".2"/></g>
+<g fill="none" stroke="#248a3d" stroke-width="2" opacity=".3"><polygon points="556,528 700,504 660,610"/><circle cx="528" cy="470" r="42"/><circle cx="378" cy="700" r="30"/></g>
+<g fill="none" stroke="#0071e3" stroke-width="2" opacity=".26"><polygon points="1208,540 1300,500 1290,600"/><polygon points="418,760 470,744 458,800"/></g>
+<g fill="#ffffff" opacity=".7"><circle cx="700" cy="378" r="9"/><circle cx="884" cy="348" r="7"/><circle cx="962" cy="398" r="6"/></g>
+</svg>`,
+"img-start-shield.png":`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="sB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f2d2c"/><stop offset=".55" stop-color="#232120"/><stop offset="1" stop-color="#2f2d2c"/></linearGradient>
+<radialGradient id="sG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#30d158" stop-opacity=".42"/><stop offset=".55" stop-color="#248a3d" stop-opacity=".16"/><stop offset="1" stop-color="#248a3d" stop-opacity="0"/></radialGradient>
+<linearGradient id="sL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
+<linearGradient id="sD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#248a3d"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#sB)"/>
+<ellipse cx="800" cy="500" rx="560" ry="470" fill="url(#sG)"/>
+<g fill="none" stroke="#30d158"><circle cx="800" cy="500" r="336" stroke-opacity=".2" stroke-width="2"/><circle cx="800" cy="500" r="276" stroke-opacity=".13" stroke-width="12"/><circle cx="800" cy="500" r="218" stroke-opacity=".24" stroke-width="2"/></g>
+<g fill="none" stroke="#4da3ff" stroke-opacity=".3" stroke-width="2"><path d="M330 566v72h64"/><path d="M1272 424v-72h-64"/><path d="M1240 664h72v-62"/></g>
+<g fill="#ff9f0a" opacity=".55"><rect x="418" y="330" width="16" height="16" rx="3"/><rect x="1160" y="622" width="14" height="14" rx="3"/><circle cx="1224" cy="470" r="8"/></g>
+<g fill="#4da3ff" opacity=".45"><rect x="470" y="642" width="11" height="11" rx="2"/><rect x="1130" y="300" width="13" height="13" rx="3"/><circle cx="378" cy="482" r="7"/></g>
+<path d="M800 268 992 336v186c0 128-86 194-192 236-106-42-192-108-192-236V336Z" fill="url(#sL)"/>
+<path d="M800 268 992 336v186c0 128-86 194-192 236Z" fill="url(#sD)"/>
+<path d="M800 302 962 358v164c0 110-72 168-162 206-90-38-162-96-162-206V358Z" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
+<path d="M762 494v-34a38 38 0 0 1 76 0v34h-20v-34a18 18 0 0 0-36 0v34Z" fill="#ffffff"/>
+<rect x="736" y="492" width="128" height="104" rx="18" fill="#ffffff"/>
+<g fill="#248a3d"><circle cx="800" cy="534" r="15"/><path d="M793 546h14l6 30h-26Z"/></g>
+<g fill="#ffffff" opacity=".18"><circle cx="620" cy="250" r="5"/><circle cx="1010" cy="770" r="6"/><circle cx="540" cy="700" r="4"/></g>
+</svg>`,
+"img-scenario-puzzle.png":`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="qB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8944ab"/><stop offset=".52" stop-color="#bf5af2"/><stop offset="1" stop-color="#8944ab"/></linearGradient>
+<linearGradient id="qP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
+<pattern id="qG" width="84" height="48" patternUnits="userSpaceOnUse"><path d="M0 24 42 0 84 24 42 48Z" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#qB)"/>
+<rect width="1600" height="1000" fill="url(#qG)"/>
+<g transform="translate(600 400)">
+<g fill="url(#qP)">
+<rect x="0" y="0" width="130" height="130" rx="20"/><rect x="140" y="0" width="130" height="130" rx="20"/><rect x="280" y="0" width="130" height="130" rx="20"/>
+<rect x="0" y="140" width="130" height="130" rx="20"/><rect x="140" y="140" width="130" height="130" rx="20"/>
+<rect x="0" y="280" width="130" height="130" rx="20"/><rect x="140" y="280" width="130" height="130" rx="20"/><rect x="280" y="280" width="130" height="130" rx="20"/>
+<circle cx="135" cy="65" r="24"/><circle cx="275" cy="65" r="24"/><circle cx="65" cy="135" r="24"/><circle cx="205" cy="135" r="24"/>
+<circle cx="135" cy="205" r="24"/><circle cx="65" cy="275" r="24"/><circle cx="205" cy="275" r="24"/><circle cx="345" cy="275" r="24"/>
+<circle cx="135" cy="345" r="24"/><circle cx="275" cy="345" r="24"/>
+</g>
+<rect x="140" y="140" width="130" height="130" rx="20" fill="#ff9f0a" opacity=".9"/>
+<g fill="#8944ab" opacity=".3"><circle cx="135" cy="65" r="9"/><circle cx="65" cy="205" r="9"/><circle cx="275" cy="205" r="9"/><circle cx="205" cy="345" r="9"/></g>
+<g transform="translate(300 -150) rotate(-12)">
+<rect x="0" y="0" width="130" height="130" rx="20" fill="url(#qP)"/>
+<circle cx="-5" cy="65" r="24" fill="url(#qP)"/><circle cx="65" cy="135" r="24" fill="url(#qP)"/>
+</g>
+</g>
+<g transform="translate(250 620)"><polygon points="0,30 52,0 104,30 52,60" fill="#2997ff"/><polygon points="0,30 0,86 52,116 52,60" fill="#0071e3"/><polygon points="104,30 104,86 52,116 52,60" fill="#ff375f"/></g>
+<g transform="translate(1210 250)"><polygon points="0,30 52,0 104,30 52,60" fill="#64d2ff"/><polygon points="0,30 0,86 52,116 52,60" fill="#0071a4"/><polygon points="104,30 104,86 52,116 52,60" fill="#ff9f0a"/></g>
+<g transform="translate(1150 780)"><polygon points="0,22 38,0 76,22 38,44" fill="#ff375f"/></g>
+<g fill="#ffffff" opacity=".13" stroke="#ffffff" stroke-opacity=".3" stroke-width="2">
+<g transform="translate(190 150) rotate(-8)"><rect width="270" height="180" rx="16"/></g>
+<g transform="translate(1130 560) rotate(7)"><rect width="280" height="190" rx="16"/></g>
+</g>
+<g stroke="#ffffff" stroke-opacity=".45" stroke-width="2" fill="none">
+<path d="M225 250h130M225 285h90"/><circle cx="330" cy="205" r="20"/>
+<path d="M1170 660h150M1170 695h100"/><circle cx="1215" cy="615" r="16"/><circle cx="1300" cy="615" r="10"/><path d="M1215 615h85"/>
+</g>
+</svg>`,
+"img-reports-flow.png":`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="rB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f0a"/><stop offset=".48" stop-color="#c93400"/><stop offset="1" stop-color="#d30f45"/></linearGradient>
+<linearGradient id="rS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity=".58"/></linearGradient>
+<radialGradient id="rD" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#rB)"/>
+<g fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2">
+<path d="M470 430C700 300 900 300 1180 470"/><path d="M430 560C720 640 980 700 1230 640"/><path d="M480 690C760 830 1020 820 1250 720"/>
+</g>
+<g fill="none" stroke="#ffffff" stroke-opacity=".52" stroke-width="2" stroke-dasharray="7 12">
+<path d="M500 350C760 250 1000 280 1210 420"/><path d="M440 640C740 760 1010 760 1240 680"/><path d="M520 500C780 470 990 520 1220 560"/>
+</g>
+<g fill="url(#rD)">
+<circle cx="700" cy="316" r="17"/><circle cx="960" cy="330" r="13"/><circle cx="1180" cy="470" r="16"/>
+<circle cx="760" cy="640" r="14"/><circle cx="1030" cy="700" r="12"/><circle cx="620" cy="790" r="13"/><circle cx="880" cy="500" r="11"/><circle cx="1240" cy="680" r="15"/>
+</g>
+<g fill="#ffffff"><circle cx="700" cy="316" r="5"/><circle cx="960" cy="330" r="4"/><circle cx="1180" cy="470" r="5"/><circle cx="760" cy="640" r="4"/><circle cx="1030" cy="700" r="4"/><circle cx="620" cy="790" r="4"/></g>
+<g fill="#ff9f0a"><circle cx="880" cy="500" r="4"/><circle cx="1240" cy="680" r="5"/></g>
+<g transform="translate(250 230) rotate(-9)">
+<g fill="url(#rS)" stroke="#ffffff" stroke-opacity=".5" stroke-width="2">
+<rect x="0" y="0" width="250" height="320" rx="14" opacity=".32"/><rect x="26" y="26" width="250" height="320" rx="14" opacity=".48"/>
+<rect x="52" y="52" width="250" height="320" rx="14" opacity=".7"/><rect x="78" y="78" width="250" height="320" rx="14"/>
+</g>
+<g stroke="#c93400" stroke-opacity=".42" stroke-width="4" stroke-linecap="round"><path d="M112 140h180M112 176h180M112 212h140M112 248h180M112 284h120"/></g>
+<g fill="#d30f45" opacity=".5"><rect x="112" y="316" width="86" height="12" rx="6"/></g>
+</g>
+<g transform="translate(1120 560) rotate(6)">
+<rect width="330" height="420" rx="16" fill="url(#rS)" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+<g stroke="#c93400" stroke-opacity=".38" stroke-width="4" stroke-linecap="round"><path d="M40 70h250M40 110h250M40 150h200M40 190h250M40 230h180M40 270h250M40 310h150"/></g>
+<g fill="#ff9f0a" opacity=".65"><rect x="40" y="346" width="120" height="14" rx="7"/></g>
+</g>
+<g fill="#ffffff" opacity=".2"><rect x="640" y="820" width="120" height="90" rx="12" transform="rotate(-14 700 865)"/><rect x="1010" y="180" width="110" height="80" rx="12" transform="rotate(10 1065 220)"/></g>
+</svg>`,
+"img-analytics-charts.png":`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="cB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232120"/><stop offset=".55" stop-color="#2f2d2c"/><stop offset="1" stop-color="#232120"/></linearGradient>
+<radialGradient id="cG1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2997ff" stop-opacity=".3"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="cG2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bf5af2" stop-opacity=".24"/><stop offset="1" stop-color="#bf5af2" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#cB)"/>
+<ellipse cx="1080" cy="440" rx="470" ry="380" fill="url(#cG1)"/>
+<ellipse cx="330" cy="830" rx="420" ry="300" fill="url(#cG2)"/>
+<g transform="translate(400 340)">
+<g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"><circle r="180"/><circle r="132"/><circle r="86"/><circle r="42"/><path d="M0-180V180M-180 0H180M-127-127 127 127M127-127-127 127"/></g>
+<polygon points="0,-165 152,-52 96,124 -96,124 -152,-52" fill="#2997ff" fill-opacity=".26" stroke="#2997ff" stroke-width="2.5"/>
+<polygon points="0,-96 118,26 30,140 -110,60 -70,-70" fill="#bf5af2" fill-opacity=".24" stroke="#bf5af2" stroke-width="2.5"/>
+<g fill="#ffffff"><circle cx="0" cy="-165" r="9"/><circle cx="152" cy="-52" r="9"/><circle cx="96" cy="124" r="9"/><circle cx="-96" cy="124" r="9"/><circle cx="-152" cy="-52" r="9"/></g>
+<g fill="#ffffff" fill-opacity=".62" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21"><text x="16" y="-176">Ш1</text><text x="168" y="-56">Ш2</text><text x="112" y="140">Ш3</text><text x="-150" y="140">Ш4</text><text x="-206" y="-56">Ш5</text></g>
+</g>
+<g transform="translate(880 300)">
+<rect x="0" y="120" width="34" height="200" rx="17" fill="#2997ff"/>
+<rect x="56" y="40" width="34" height="280" rx="17" fill="#30d158"/>
+<rect x="112" y="150" width="34" height="170" rx="17" fill="#ff9f0a"/>
+<rect x="168" y="90" width="34" height="230" rx="17" fill="#ff375f"/>
+<rect x="224" y="70" width="34" height="250" rx="17" fill="#bf5af2"/>
+<rect x="280" y="180" width="34" height="140" rx="17" fill="#64d2ff"/>
+<g fill="#ffffff" fill-opacity=".6" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" text-anchor="middle">
+<text x="17" y="106">42</text><text x="73" y="26">71</text><text x="129" y="136">35</text><text x="185" y="76">58</text><text x="241" y="56">64</text><text x="297" y="166">28</text>
+</g>
+<path d="M-14 336h348" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+</g>
+<g transform="translate(230 780)">
+<circle r="120" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="34"/>
+<path d="M0-120A120 120 0 0 1 104 60" fill="none" stroke="#2997ff" stroke-width="34" stroke-linecap="round"/>
+<path d="M104 60A120 120 0 0 1 -60 104" fill="none" stroke="#30d158" stroke-width="34" stroke-linecap="round"/>
+<path d="M-60 104A120 120 0 0 1 -113 -40" fill="none" stroke="#ff9f0a" stroke-width="34" stroke-linecap="round"/>
+</g>
+<path d="M420 900C620 800 760 940 940 830S1240 760 1420 800" fill="none" stroke="#64d2ff" stroke-width="3"/>
+<g fill="#64d2ff"><circle cx="620" cy="852" r="8"/><circle cx="940" cy="830" r="8"/><circle cx="1240" cy="778" r="8"/></g>
+<g transform="translate(1300 200)"><polygon points="0,26 44,0 88,26 44,52" fill="#bf5af2" fill-opacity=".7"/><polygon points="0,26 0,76 44,102 44,52" fill="#8944ab" fill-opacity=".7"/><polygon points="88,26 88,76 44,102 44,52" fill="#bf5af2" fill-opacity=".45"/></g>
+<circle cx="1430" cy="150" r="44" fill="#ffffff" fill-opacity=".9"/>
+<g transform="translate(1408 400)"><circle r="66" fill="#ffffff" fill-opacity=".85"/><circle r="28" fill="#0071e3"/></g>
+<g stroke="#ffffff" stroke-opacity=".3" stroke-width="2"><path d="M1180 120h26M1193 107v26"/><path d="M700 620h22M711 609v22"/><path d="M1330 640h22M1341 629v22"/></g>
+</svg>`,
+"img-analytics-network.png":`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="nB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232120"/><stop offset=".5" stop-color="#2f2d2c"/><stop offset="1" stop-color="#232120"/></linearGradient>
+<radialGradient id="nG" cx=".52" cy=".48" r=".46"><stop offset="0" stop-color="#2997ff" stop-opacity=".34"/><stop offset=".6" stop-color="#0071a4" stop-opacity=".14"/><stop offset="1" stop-color="#0071a4" stop-opacity="0"/></radialGradient>
+<radialGradient id="nN" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f2f2"/></radialGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#nB)"/>
+<ellipse cx="830" cy="480" rx="660" ry="440" fill="url(#nG)"/>
+<g fill="none" stroke="#4da3ff" stroke-opacity=".34" stroke-width="1.8">
+<path d="M170 400 350 470 560 300 800 480 1080 350 1330 300"/><path d="M350 470 420 690 700 760 800 480"/>
+<path d="M560 300 640 180 900 220 1080 350"/><path d="M800 480 980 640 1230 600 1330 300"/>
+<path d="M420 690 250 620 170 400"/><path d="M700 760 980 640 1120 800 1360 730"/>
+<path d="M1230 600 1360 730"/><path d="M640 180 430 220 350 470"/><path d="M900 220 1010 140 1330 300"/>
+</g>
+<g fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="1.4"><circle cx="800" cy="480" r="232"/><circle cx="560" cy="300" r="142"/><circle cx="1230" cy="600" r="122"/></g>
+<g fill="url(#nN)">
+<circle cx="170" cy="400" r="26"/><circle cx="350" cy="470" r="34"/><circle cx="800" cy="480" r="30"/>
+<circle cx="1080" cy="350" r="26"/><circle cx="420" cy="690" r="22"/><circle cx="700" cy="760" r="30"/>
+<circle cx="980" cy="640" r="24"/><circle cx="1360" cy="730" r="20"/><circle cx="640" cy="180" r="20"/>
+<circle cx="900" cy="220" r="16"/><circle cx="1010" cy="140" r="14"/><circle cx="430" cy="220" r="18"/><circle cx="250" cy="620" r="16"/>
+</g>
+<circle cx="560" cy="300" r="44" fill="#2997ff"/>
+<circle cx="1230" cy="600" r="42" fill="#64d2ff"/>
+<circle cx="1330" cy="300" r="30" fill="#bf5af2"/>
+<circle cx="1120" cy="800" r="22" fill="#30d158"/>
+<circle cx="560" cy="300" r="15" fill="#ffffff" fill-opacity=".9"/>
+<circle cx="1230" cy="600" r="14" fill="#232120" fill-opacity=".55"/>
+<g fill="#ff9f0a" opacity=".85"><circle cx="520" cy="560" r="8"/><circle cx="1150" cy="250" r="8"/></g>
+<g fill="#ffffff" opacity=".45"><circle cx="960" cy="440" r="6"/><circle cx="300" cy="330" r="5"/><circle cx="860" cy="700" r="6"/><circle cx="1300" cy="480" r="5"/><circle cx="620" cy="420" r="5"/></g>
+<g fill="none" stroke="#64d2ff" stroke-opacity=".3" stroke-width="1.6"><circle cx="1440" cy="420" r="22"/><circle cx="200" cy="760" r="18"/><circle cx="1180" cy="150" r="16"/><circle cx="480" cy="860" r="14"/></g>
+<g fill="#ffffff" fill-opacity=".55" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21">
+<text x="616" y="286">М1</text><text x="1284" y="588">М2</text><text x="1372" y="292">М3</text>
+</g>
+</svg>`
+};
+const artURI=f=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART[f]);
+const srcFor=f=>ART[f]?artURI(f):IMG+f;
 /* ===== Палитра вкладок (PAL) и сами вкладки (TABS) ===== */
 const PAL={
 green:{l:"#248a3d",d:"#30d158"}, purple:{l:"#8944ab",d:"#bf5af2"},
@@ -379,6 +611,7 @@ const TABS=[
 /* ===== Конструктор промтов (CONS) ===== */
 const GAMMA_OPTION="Отдельный промт для генерации презентации в Gamma";
 const CUSTOM_OPTION="Свой вариант";
+const SCEN_MIN=200;
 const CONS={
 classes:["1 класс","2 класс","3 класс","4 класс","5 класс","6 класс","7 класс","8 класс","9 класс","10 класс","11 класс"],
 formats:["Урок (35-40 мин)","Психологический тренинг (80-90 мин)","Серия занятий","Отдельные игры и упражнения"],
@@ -401,6 +634,24 @@ directions:[CONS.directions[0],CONS.directions[4]],features:[CONS.features[3],CO
 {topic:"Цифровая гигиена и спокойствие в сети",cls:"8 класс",format:CONS.formats[2],slides:CONS.slides[3],style:CONS.styles[0],
 directions:[CONS.directions[6],CONS.directions[2]],features:[CONS.features[7]],outputs:[CONS.outputs[0],CONS.outputs[1],GAMMA_OPTION]}
 ];
+const SCEN_DEMO=`Тема: Управление эмоциями и саморегуляция. 7 класс, урок 40 минут.
+Цель: научить распознавать сильную эмоцию и применять один приём саморегуляции до импульсивного действия.
+Задачи: назвать телесные признаки злости и тревоги; освоить приём «Пауза 4-6»; сформулировать личное правило реакции.
+Материалы: карточки эмоций (6 шт.), лист «Мой термометр», таймер, доска.
+
+Этап 1. Разминка «Термометр» — 6 минут.
+Ученики отмечают на листе силу эмоции по шкале 0–10 для трёх школьных ситуаций. Педагог: «Отметьте цифру, не объясняя вслух». Обсуждение только по желанию, без имён.
+
+Этап 2. Основная часть — 22 минуты.
+2.1. «Где живёт эмоция» — 7 минут. В парах называют телесные признаки: сжатые кулаки, жар в лице, частое дыхание. Педагог фиксирует список на доске как «сигналы тела».
+2.2. Приём «Пауза 4-6» — 8 минут. Вдох на 4 счёта, выдох на 6, три цикла. Отработка сидя, затем с закрытыми глазами по желанию. Педагог: «Выдох длиннее вдоха — тело получает команду сбавить обороты».
+2.3. «Стоп-кадр» — 7 минут. Малые группы получают нейтральный конфликтный кейс без узнаваемых деталей и показывают два варианта: реакция на пике и реакция после паузы. Обязательное правило: играем ситуацию, а не одноклассника.
+
+Этап 3. Рефлексия — 8 минут.
+Каждый дописывает фразу «Когда мой термометр выше 7, я сначала …». Три добровольца читают вслух. Педагог собирает листы, отмечает общий уровень класса без имён.
+
+Модерация сложных моментов: при смехе в адрес чужого ответа вернуть правило «говорим о ситуациях, не о людях»; при отказе участвовать предложить роль наблюдателя с листом сигналов тела.
+Чек-лист педагога: карточки и листы разложены; таймер виден; правило про людей проговорено до этапа 2.3; собраны листы рефлексии.`;
 /* ===== Наполнение вкладок (CONTENT) ===== */
 const CONTENT={
 start:{
@@ -414,7 +665,7 @@ terms:[["Нейросеть","Программа, обученная на мил
 ["Промт","Ваша просьба к боту. Качество ответа зависит от точности просьбы."],
 ["Генерация","Создание ботом текста, изображения или кода по запросу."],
 ["Сервис","Сайт, где живёт нейросеть: Qwen, Gamma и другие."]]},
-{deco:true,shots:[{file:"img-start-1.png",cap:"Путь в мир ИИ начинается с первого шага"}]},
+{deco:true,shots:[{file:"img-start-path.png",cap:"Путь в мир ИИ начинается с первого шага"}]},
 {icon:"sparkles",title:"Три правила хорошей просьбы",
 desc:"Проверьте запрос по трём пунктам — и ответ станет полезнее в разы.",
 steps:["Скажите, кто вы и для кого: «я школьный психолог, нужно для 7 класса».",
@@ -425,25 +676,26 @@ desc:"Простые правила, которые защищают вас и �
 steps:["Нельзя загружать ФИО, оценки, фото и диагнозы учеников в публичные нейросети.",
 "Нельзя публиковать результаты диагностики без согласия родителей.",
 "Нельзя отдавать результат бота без своей проверки: выводы проверяете вы."]},
-{deco:true,shots:[{file:"img-start-2.png",cap:"Безопасность данных — основа доверия"}]},
+{deco:true,shots:[{file:"img-start-shield.png",cap:"Безопасность данных — основа доверия"}]},
 {icon:"briefcase",title:"Регламенты",
 desc:"Полные правила работы с данными учеников собраны на главной странице каталога.",
 links:[{label:"Раздел «Безопасность» на главной «Точки ИИ»",url:BACK_URL+"#safety",same:true}]}
 ]},
 scenario:{
-intro:"Здесь идея занятия превращается в готовый сценарий под конкретный класс. В конструкторе вы задаёте тему, возраст, особенности класса и формат — и получаете промт, который требует опоры на научно обоснованные подходы и актуальные возрастные особенности. Отдельно можно собрать промт для презентации к этому же занятию.",
-can:["Собрать промт под свой класс за минуту, без ручного написания","Получить сценарий с таймингом, репликами педагога и рефлексией","Подготовить отдельный промт для презентации в Gamma"],
+intro:"Здесь идея занятия превращается в готовый сценарий под конкретный класс. Конструктор собирает промт для Qwen — этого достаточно для обычного занятия. Если нужна ещё и презентация, отметьте пункт про Gamma в блоке «Требуемый результат»: откроются шаги 2 и 3, куда вы вставите полученный сценарий, и он целиком уйдёт в промт для Gamma. Без сценария презентация получилась бы про другое занятие.",
+can:["Собрать промт под свой класс за минуту, без ручного написания","Получить сценарий с таймингом, репликами педагога и рефлексией","По желанию — передать готовый сценарий в Gamma и получить презентацию по нему"],
 pre:[
-{icon:"route",title:"Как работать с конструктором: 5 шагов",
-desc:"Короткая инструкция для тех, кто делает это впервые.",
-steps:["Впишите тему занятия и выберите класс и формат в блоке параметров.",
-"Отметьте направление работы, особенности класса и нужный результат.",
-"Нажмите «Сгенерировать промт» — текст соберётся под ваши параметры.",
-"Скопируйте промт и отправьте в Qwen; правьте результат уточнениями.",
-"Нужна презентация — отметьте пункт про Gamma и нажмите значок рядом с ним."]}
+{icon:"route",title:"Общий алгоритм работы: 6 шагов",
+desc:"Презентация строится по вашему сценарию, а не по фантазии нейросети. Порядок важен.",
+steps:["Задайте тему, класс, особенности группы и формат в конструкторе ниже.",
+"Нажмите «Сгенерировать промт», скопируйте его и отправьте в Qwen.",
+"Скопируйте ответ Qwen целиком — это и есть сценарий занятия.",
+"Нужна презентация — отметьте пункт про Gamma: откроются шаги 2 и 3.",
+"Вставьте сценарий в поле шага 2 — он автоматически попадёт в промт для Gamma.",
+"Скопируйте промт шага 3 и отправьте его в Gamma."]}
 ],
 cards:[
-{deco:true,shots:[{file:"img-scenario.png",cap:"Конструирование занятия как сборка пазла"}]}
+{deco:true,shots:[{file:"img-scenario-puzzle.png",cap:"Конструирование занятия как сборка пазла"}]}
 ]},
 reports:{
 intro:"Вкладка о том, как из записей встреч рабочей группы получить один живой документ. Первый промт разбирает одну встречу, второй — обновляет сводный отчёт новыми материалами, не теряя историю решений. Так у вас всегда есть актуальная картина по подготовке массового школьного мероприятия.",
@@ -455,7 +707,7 @@ steps:["Загрузите в Qwen аудио (или транскрипцию) 
 "Сохраните полученный структурированный отчёт.",
 "После следующей встречи отправьте новые материалы плюс предыдущий отчёт с Промтом №2.",
 "Получите обновлённый документ: динамика, выполненные задачи, нерешённые вопросы."]},
-{deco:true,shots:[{file:"img-reports.png",cap:"Поток данных: от разрозненных материалов к единому документу"}]},
+{deco:true,shots:[{file:"img-reports-flow.png",cap:"Поток данных: от разрозненных материалов к единому документу"}]},
 {icon:"layers",title:"Промт №1: анализ одной встречи",badge:"Qwen",
 desc:"Извлечение решений, задач и ответственных из записи заседания.",
 prompt:"Ты — аналитический помощник руководителя рабочей группы. Проанализируй текст или транскрипцию встречи.\n\nВходные данные: [ТЕКСТ / ТРАНСКРИПЦИЯ / АУДИО]\n\nСтруктура результата:\n1. Принятые решения.\n2. Поставленные цели и задачи.\n3. Ответственные и сроки.\n4. Новые идеи, требующие обсуждения.\n\nТребования: кратко, маркированные списки, имена и даты жирным; не добавляй ничего, чего не было в записи; спорные формулировки помечай «требует уточнения»."},
@@ -470,11 +722,11 @@ cards:[
 {icon:"eye",title:"Промт: анализ одной методики",badge:"Режим: Агент",
 desc:"Откройте Qwen в режиме «Агент», загрузите описание методики с ключами и файл результатов. На выходе — таблица для Excel, рекомендации и описание диаграммы.",
 prompt:"Ты — эксперт-психодиагност. Проанализируй результаты диагностики по одной методике.\n\nПравила работы:\n1. Перед началом задай уточняющие вопросы, если информации недостаточно.\n2. Опирайся строго на прикреплённые данные; не хватает описания методики, ключей, норм, описания показателей или рекомендаций — запроси файлы у меня, не выдумывай.\n3. Внешние источники — только проверенные и надёжные; перед любым обращением спрашивай моё разрешение.\n4. Работай в режиме Агента (Agent / Code Interpreter): он читает файлы и строит таблицы.\n\nВходные данные: [ОПИСАНИЕ МЕТОДИКИ С КЛЮЧАМИ] + [СЫРЫЕ ДАННЫЕ]\n\nРезультат:\n1. Сначала шаги самопроверки: соответствие данных ключам; учёт возрастных норм и пола; внутренние противоречия ответов.\n2. Затем таблица для Excel: Показатель | Сырые данные | Обработанные (уровень/балл) | Интерпретация.\n3. После таблицы — рекомендации и описание диаграммы для визуализации.\n\nЗапрещено ставить медицинские диагнозы; язык корректный и этичный."},
-{deco:true,shots:[{file:"img-analytics-1.png",cap:"Визуализация данных: от сырых чисел к понятным диаграммам"}]},
+{deco:true,shots:[{file:"img-analytics-charts.png",cap:"Визуализация данных: от сырых чисел к понятным диаграммам"}]},
 {icon:"scale",title:"Промт: анализ группы методик",badge:"Режим: Агент",
 desc:"Перекрёстный анализ нескольких методик: подтверждённые тенденции и противоречия между инструментами.",
 prompt:"Ты — эксперт-психодиагност. Проведи перекрёстный анализ комплексной диагностики по нескольким методикам.\n\nПравила работы:\n1. Перед началом задай уточняющие вопросы, если информации недостаточно.\n2. Опирайся строго на прикреплённые данные; не хватает описаний, ключей, норм или рекомендаций — запроси файлы, не выдумывай.\n3. Внешние источники — только проверенные; перед обращением спрашивай разрешение.\n4. Работай в режиме Агента (Agent / Code Interpreter).\n\nВходные данные: [ОПИСАНИЯ МЕТОДИК С КЛЮЧАМИ] + [СВОДНЫЕ СЫРЫЕ ДАННЫЕ]\n\nРезультат:\n1. Шаги самопроверки: полнота данных по всем методикам; сопоставление шкал на противоречия и взаимное подтверждение.\n2. Сводная таблица для Excel: показатели по каждой методике и интегративный вывод.\n3. Рекомендации и описание диаграмм (профиль, лепестковая) для наглядности.\n\nЗапрещено ставить медицинские диагнозы; язык корректный и этичный."},
-{deco:true,shots:[{file:"img-analytics-2.png",cap:"Сеть связей: комплексный взгляд на данные"}]},
+{deco:true,shots:[{file:"img-analytics-network.png",cap:"Сеть связей: комплексный взгляд на данные"}]},
 {icon:"dev",title:"Промт: страница-визуализация результатов",badge:"Режим: Артефакт",
 desc:"Откройте Qwen в режиме «Артефакт»: получите готовую HTML-страницу с карточками учеников и диаграммами по классу.",
 prompt:"Ты — senior frontend-разработчик и аналитик данных. Сгенерируй один готовый HTML-файл (CSS и JS внутри, Chart.js через CDN) для визуализации психодиагностики. Работай в режиме Артефакта (Artifacts), чтобы файл сразу открылся в предпросмотре.\n\nТребования к странице:\n1. Вверху — кликабельные номера/коды обучающихся.\n2. При выборе ученика: выраженность показателей по всем методикам (радар или бары), описание результатов с опорой на методики, общие рекомендации.\n3. Кнопка «Результаты класса»: агрегированные столбчатые диаграммы распределения по уровням (низкий / средний / высокий).\n4. Дизайн чистый и спокойный, адаптивный от 320px; персональные данные не используются — только коды.\n\nВходные данные: [НАЗВАНИЯ МЕТОДИК] + [ДАННЫЕ]"}
@@ -483,22 +735,12 @@ prompt:"Ты — senior frontend-разработчик и аналитик да
 /* ===== Иконки (ICONS) ===== */
 const ICONS={
 dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>',
-code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>',
-target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></svg>',
 layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
-heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.3a5 5 0 1 1 7.5 6.3Z"/></svg>',
 spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
 sparkles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
-git:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>',
-globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18z"/></svg>',
-turtle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="6"/><path d="M12 7V4M6.5 9.5 4 8M17.5 9.5 20 8M8 18.5 6.6 21M16 18.5 17.4 21"/></svg>',
 eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
-grad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v6"/></svg>',
-chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>',
 route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.4"/></svg>',
-pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
 cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
-book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
 shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
 bot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5M9 13h.01M15 13h.01M9.5 16h5"/></svg>',
 scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M12 6l6 2-6-2-6 2 6-2z"/><path d="M6 8l-3 6a3.2 3.2 0 0 0 6 0zM18 8l-3 6a3.2 3.2 0 0 0 6 0z"/></svg>',
@@ -509,6 +751,10 @@ jump:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
 dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01"/></svg>',
 reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+paste:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 13h6M9 17h4"/></svg>',
+trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>',
+alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>',
+doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
 ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/></svg>',
 left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
 right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
@@ -520,13 +766,14 @@ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8z"/></svg>'
 };
 /* ===== Состояние и утилиты ===== */
-const state={tab:TABS[0].id,theme:"auto",lb:null,lbReturn:null,gen:false};
+const state={tab:TABS[0].id,theme:"auto",lb:null,lbReturn:null,gen:false,scen:""};
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plural=(n,a,b,c)=>{const m=n%100;if(m>=11&&m<=14)return c;switch(n%10){case 1:return a;case 2:case 3:case 4:return b;default:return c;}};
 const noMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400);}
+const words=s=>{const t=String(s||"").trim();return t?t.split(/\s+/).length:0;};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
 async function copyText(txt){
 try{await navigator.clipboard.writeText(txt);toast("Промт скопирован");}
 catch(e){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.left="-9999px";
@@ -540,16 +787,22 @@ const a=document.createElement("a");a.href=url;a.download=name;document.body.app
 setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Файл сохранён");}catch(e){toast("Не удалось сохранить файл");}
 }
 function flash(node){if(!node)return;node.classList.remove("flash");void node.offsetWidth;node.classList.add("flash");}
+function reveal(node){if(!node||noMotion())return;node.classList.remove("step-in");void node.offsetWidth;node.classList.add("step-in");}
 function stickyOffset(extra=12){
 const nav=$(".nav"),bar=$(".tabs-bar");
 return (nav?nav.offsetHeight:0)+(bar?bar.offsetHeight:0)+extra;
 }
+function gotoEl(el,block="start"){
+if(!el)return;
+el.style.scrollMarginTop=stickyOffset(12)+"px";
+el.scrollIntoView({behavior:noMotion()?"auto":"smooth",block});
+}
 function bindShots(root){
 $$("img[data-file]",root).forEach(img=>{
-const frame=img.closest(".shot-frame");
-img.addEventListener("error",()=>frame&&frame.classList.add("is-missing"));
-img.addEventListener("load",()=>frame&&frame.classList.add("is-loaded"));
-if(img.complete&&img.naturalWidth>0)frame&&frame.classList.add("is-loaded");
+const frame=img.closest(".shot-frame");if(!frame)return;
+img.addEventListener("error",()=>frame.classList.add("is-missing"));
+img.addEventListener("load",()=>frame.classList.add("is-loaded"));
+if(img.complete&&img.naturalWidth>0)frame.classList.add("is-loaded");
 });
 }
 /* ===== Рендер ===== */
@@ -559,7 +812,7 @@ const list=shots.map(s=>s.file).join("|");
 return `<div class="shots ${shots.length>1?"shots-2":""}">${shots.map((s,i)=>`
 <figure class="shot">
 <button class="shot-frame" type="button" data-list="${esc(list)}" data-idx="${i}" aria-label="Открыть изображение крупно: ${esc(s.cap||s.file)}">
-<img data-file="${esc(s.file)}" src="${IMG}${esc(s.file)}" alt="${esc(s.cap||s.file)}" loading="lazy">
+<img data-file="${esc(s.file)}" src="${esc(srcFor(s.file))}" alt="${esc(s.cap||s.file)}" loading="lazy">
 <span class="shot-ph">${ICONS.cam}<span class="ph-file">${IMG}${esc(s.file)}</span></span>
 <span class="shot-zoom">${ICONS.zoom}</span>
 </button>
@@ -605,8 +858,8 @@ return arr.map(x=>{
 const custom=x===CUSTOM_OPTION;
 const label=`<label class="chk${custom?" chk-custom":""}"><input type="checkbox" data-grp="${name}" value="${esc(x)}"${(sel||[]).includes(x)?" checked":""}> ${esc(x)}</label>`;
 if(x===GAMMA_OPTION){
-return `<span class="chk-row">${label}<button class="chk-jump" type="button" id="gamma-jump" hidden
-title="Перейти к промту для презентации" aria-label="Перейти к промту для презентации в Gamma">${ICONS.jump}</button></span>`;
+return `<span class="chk-row" id="gamma-row">${label}<button class="chk-jump" type="button" id="gamma-jump" hidden
+title="Перейти к шагу 2 — вставить сценарий" aria-label="Перейти к шагу 2: вставить сценарий занятия">${ICONS.jump}</button></span>`;
 }
 return label;
 }).join("");
@@ -614,9 +867,9 @@ return label;
 function consBlock(){
 const d=CONS_DEFAULT;
 return `<div class="card cons" id="cons">
-<div class="cons-title"><span class="ci2">${ICONS.brain}</span>Конструктор сценария классного занятия</div>
+<div class="cons-title"><span class="ci2">${ICONS.brain}</span>Шаг 1 · Конструктор сценария классного занятия</div>
 <p class="cons-lead">Задайте тему, класс, особенности группы и формат — промт соберётся под ваши параметры с опорой на научно обоснованные подходы.</p>
-<div class="cons-meter"><span class="ml">Готовность промта</span><span class="meter-track"><span class="meter-fill" id="cons-meter"></span></span><span class="meter-val" id="cons-mval">0%</span></div>
+<div class="cons-meter"><span class="ml">Готовность</span><span class="meter-track"><span class="meter-fill" id="cons-meter"></span></span><span class="meter-val" id="cons-mval">0%</span></div>
 <div class="cons-sum" id="cons-sum"></div>
 <div class="field field-wide"><label for="c-topic">Тема занятия</label>
 <input id="c-topic" type="text" value="${esc(d.topic)}" placeholder="Например: профилактика буллинга или управление эмоциями"></div>
@@ -646,6 +899,7 @@ return `<div class="card cons" id="cons">
 <div class="cpanel-h"><b>Требуемый результат</b><span class="ccount" id="cnt-outputs">не выбрано</span></div>
 <div class="cons-checks">${chks(CONS.outputs,"outputs",d.outputs)}</div>
 <input class="custom" id="cc-outputs" type="text" placeholder="Опишите свой результат…">
+<div class="cnote">Пункт про Gamma открывает шаги 2 и 3: вставленный сценарий целиком уйдёт в промт для презентации.</div>
 </div>
 </div>
 <div class="cons-actions">
@@ -660,13 +914,37 @@ return `<div class="card cons" id="cons">
 <button class="btn" type="button" id="cons-copy">${ICONS.copy} Скопировать промт</button>
 <a class="btn ghost" href="${QWEN_URL}" target="_blank" rel="noopener">${ICONS.bot} Открыть в Qwen</a>
 <button class="btn ghost" type="button" id="cons-save">${ICONS.save} Скачать .txt</button>
+<button class="btn ghost" type="button" id="cons-next" hidden>${ICONS.right} Дальше: вставить сценарий</button>
 </div>
 </div></div>`;
 }
+function scenarioBlock(){
+return `<div class="card cons" id="scen-card" hidden>
+<div class="cons-title"><span class="ci2">${ICONS.doc}</span>Шаг 2 · Сценарий занятия от Qwen<span class="m-badge warn" id="scen-badge">пусто</span></div>
+<p class="cons-lead">Вставьте сюда ответ Qwen целиком — тот сценарий, который получился по промту из шага 1. Этот текст автоматически попадёт внутрь промта для Gamma, и презентация будет построена именно по вашему занятию, а не по выдуманным этапам.</p>
+<textarea class="scen-area" id="scen-text" spellcheck="false" placeholder="Вставьте сценарий: тема, цель, этапы с таймингом, реплики педагога, рефлексия…"></textarea>
+<div class="scen-meta">
+<span class="scen-count" id="scen-count">0 слов</span>
+<span>Символов: <b id="scen-chars">0</b></span>
+<span>Минимум для презентации: <b>${SCEN_MIN}</b> символов</span>
+<span>Текст хранится в этом браузере и не уходит на сервер.</span>
+</div>
+<div class="cons-actions">
+<button class="btn" type="button" id="scen-paste">${ICONS.paste} Вставить из буфера</button>
+<button class="btn ghost" type="button" id="scen-demo">${ICONS.doc} Показать пример</button>
+<button class="btn ghost" type="button" id="scen-clear">${ICONS.trash} Очистить</button>
+<button class="btn ghost" type="button" id="scen-save">${ICONS.save} Скачать сценарий</button>
+</div>
+<div class="scen-note" id="scen-note">${ICONS.alert}<span id="scen-note-text">Сценарий пока не вставлен.</span>
+<button class="btn ghost sm" type="button" id="scen-to-cons">${ICONS.left} К шагу 1</button></div>
+</div>`;
+}
 function gammaBlock(){
 return `<div class="card cons" id="gamma-cons" hidden>
-<div class="cons-title"><span class="ci2">${ICONS.layers}</span>Промт для презентации в Gamma<span class="m-badge">Gamma</span></div>
-<p class="cons-lead">Появляется, когда в результате отмечен пункт «Отдельный промт для генерации презентации в Gamma». Данные подставляются из конструктора и обновляются на лету.</p>
+<div class="cons-title"><span class="ci2">${ICONS.layers}</span>Шаг 3 · Промт для презентации в Gamma<span class="m-badge" id="gamma-badge">Gamma</span></div>
+<p class="cons-lead">Промт собирается из параметров конструктора и вашего сценария целиком. Gamma получает содержание занятия, а не только тему.</p>
+<div class="scen-note" id="gamma-note">${ICONS.alert}<span id="gamma-note-text">Нужен сценарий из шага 2.</span>
+<button class="btn ghost sm" type="button" id="gamma-to-scen">${ICONS.paste} Вставить сценарий</button></div>
 <pre class="cons-out" id="gamma-out"></pre>
 <div class="cons-actions">
 <button class="btn" type="button" id="gamma-copy">${ICONS.copy} Скопировать промт</button>
@@ -700,11 +978,11 @@ ${TABS.map(t=>`<button class="tab-btn${t.id===state.tab?" on":""}" style="${accV
 </div></div>
 <main>${TABS.map(t=>{const c=CONTENT[t.id]||{intro:"",cards:[]};
 const pre=(c.pre||[]).length?`<div class="mgrid">${c.pre.map(cardBlock).join("")}</div>`:"";
-const cons=t.id==="scenario"?consBlock()+gammaBlock():"";
+const flow=t.id==="scenario"?`<div class="flow">${consBlock()}${scenarioBlock()}${gammaBlock()}</div>`:"";
 return `
 <section class="panel${t.id===state.tab?" on":""}" id="panel-${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}" style="${accVars(t.c)}">
 <div class="wrap">${introBlock(c)}
-${pre}${cons}
+${pre}${flow}
 <div class="mgrid">${c.cards.map(cardBlock).join("")}</div>
 </div></section>`;}).join("")}</main>
 <footer class="footer"><div class="wrap footer-in">
@@ -725,10 +1003,11 @@ ${pre}${cons}
 </figure>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+const ta=$("#scen-text");if(ta)ta.value=state.scen;
 updateCons();
 bindShots(document);
 }
-/* ===== Конструктор: чтение, сборка, синхронизация ===== */
+/* ===== Конструктор ===== */
 function consFields(){
 const val=id=>$("#"+id)?.value||"";
 const custom=id=>$("#cc-"+id)?.value.trim()||"";
@@ -741,9 +1020,8 @@ slides:val("c-slides")||CONS.slides[1],
 style:styleRaw===CUSTOM_OPTION?(custom("style")||styleRaw):styleRaw,
 directions:group("directions"),features:group("features"),outputs:group("outputs")};
 }
-function gammaChecked(){
-return $$('#cons input[data-grp="outputs"]').some(i=>i.value===GAMMA_OPTION&&i.checked);
-}
+function gammaChecked(){return $$('#cons input[data-grp="outputs"]').some(i=>i.value===GAMMA_OPTION&&i.checked);}
+function scenReady(){return state.scen.trim().length>=SCEN_MIN;}
 function ageBand(cls){
 const n=parseInt(cls,10)||7;
 if(n<=4)return{r:"1–4",t:"крупные шрифты, минимум текста, один ключевой образ на слайд, игровые формы, частая смена активности"};
@@ -753,6 +1031,7 @@ return{r:"10–11",t:"взрослый сдержанный дизайн, инф
 function buildCons(f){
 const b=ageBand(f.cls);
 const pres=f.outputs.some(o=>/презентац/i.test(o));
+const wantGamma=f.outputs.some(o=>o===GAMMA_OPTION);
 let t=`Ты — опытный школьный психолог и методист. Разработай материал занятия по психологии.
 
 Параметры:
@@ -773,13 +1052,17 @@ let t=`Ты — опытный школьный психолог и методи
 let i=6;
 if(f.outputs.some(o=>/Раздаточный/i.test(o)))t+=`${i++}. Раздаточный материал: рабочий лист или карточки с заданиями, местом для ответов и понятной инструкцией для ученика.\n`;
 if(f.outputs.some(o=>/Чек-лист/i.test(o)))t+=`${i++}. Чек-лист педагога: что подготовить, что проверить по ходу занятия, признаки успешного результата.\n`;
-if(pres)t+=`${i++}. Структура презентации: ${f.slides}, стиль — ${f.style}; для каждого слайда заголовок, ключевой текст (не более 30–40 слов) и визуальная подсказка.\n`;
+if(pres&&!wantGamma)t+=`${i++}. Структура презентации: ${f.slides}, стиль — ${f.style}; для каждого слайда заголовок, ключевой текст (не более 30–40 слов) и визуальная подсказка.\n`;
+t+=`${i++}. Формат вывода: выдай сценарий единым связным текстом, без вступлений и комментариев до и после. Названия этапов и тайминг сохрани в явном виде — этот текст будет передан в сервис презентаций как источник содержания.\n`;
 t+=`\nВ конце добавь короткую методическую заметку: как использовать материал и как адаптировать его под другой класс. Персональные данные учеников не используй.`;
+if(wantGamma)t+=`\n\nЭтот сценарий затем вставляется в шаг 2 на странице службы и целиком уходит в промт для Gamma — поэтому он должен быть самодостаточным.`;
 return t;
 }
 function buildGamma(f){
 const b=ageBand(f.cls);
-return `Ты — эксперт по образовательным презентациям и UI/UX-дизайнер. Создай структуру презентации для сервиса Gamma.
+const scen=state.scen.trim();
+const body=scen||"[СЦЕНАРИЙ НЕ ВСТАВЛЕН — вернитесь к шагу 2 и вставьте ответ Qwen]";
+return `Ты — эксперт по образовательным презентациям и UI/UX-дизайнер. Создай структуру презентации для сервиса Gamma строго по приложенному сценарию занятия.
 
 Данные занятия:
 - Тема: ${f.topic||"[укажите тему]"}
@@ -790,14 +1073,25 @@ return `Ты — эксперт по образовательным презен
 - Количество слайдов: ${f.slides}
 - Визуальный стиль: ${f.style}
 
-Обязательные требования к дизайну и подаче (учитывать всегда):
-1. Возрастное восприятие: 1–4 классы — крупные шрифты, минимум текста, один образ на слайд, игровые элементы; 5–9 — баланс текста и визуала, актуальные образы, вопросы и задания; 10–11 — взрослый дизайн, инфографика, уважительный тон. Для этого класса приоритет: ${b.t}.
-2. UI/UX: чёткая визуальная иерархия «заголовок → ключевой тезис → поддержка»; не более 30–40 слов на слайд; высокая контрастность текста и фона с учётом чтения с последних парт; основной текст не менее 24 pt, заголовки не менее 36 pt; единые цвета, шрифты, сетка и отступы на всех слайдах; визуальные метафоры и качественная графика вместо клипарта; пустое пространство как элемент дизайна — слайды не перегружать.
-3. Разбей содержание ровно на указанное количество слайдов. Для каждого слайда дай: заголовок; ключевой текст (тезисы); визуальную подсказку для генерации изображения, схемы или инфографики; примечание по подаче с учётом возраста.
-4. Тон спокойный и доверительный, подходящий для школьной психологии; при темах буллинга и конфликтов не показывай узнаваемые личные ситуации.
-5. Персональные данные учеников не используй.
+СЦЕНАРИЙ ЗАНЯТИЯ — единственный источник содержания:
+"""
+${body}
+"""
 
-В конце добавь список рекомендаций по проверке готовой презентации перед показом классу.`;
+Обязательные требования к содержанию:
+1. Опирайся только на сценарий выше. Каждый слайд должен соответствовать конкретному этапу, упражнению или тезису сценария. Не добавляй этапы, упражнения и выводы, которых в сценарии нет.
+2. Сохрани порядок и тайминг этапов. Для каждого слайда укажи, к какому этапу сценария он относится и сколько времени занимает.
+3. Распредели ${f.slides} так, чтобы ни один этап сценария не потерялся: разминка, основная часть с упражнениями, рефлексия.
+4. Реплики педагога переноси в заметки к слайду, а не на сам слайд. На слайде — только то, что видит класс.
+5. Если в сценарии есть правила безопасности и модерации, вынеси их в отдельный служебный слайд для педагога.
+
+Обязательные требования к дизайну и подаче:
+6. Возрастное восприятие: 1–4 классы — крупные шрифты, минимум текста, один образ на слайд, игровые элементы; 5–9 — баланс текста и визуала, актуальные образы, вопросы и задания; 10–11 — взрослый дизайн, инфографика, уважительный тон. Для этого класса приоритет: ${b.t}.
+7. UI/UX: иерархия «заголовок → ключевой тезис → поддержка»; не более 30–40 слов на слайд; высокая контрастность с учётом чтения с последних парт; основной текст не менее 24 pt, заголовки не менее 36 pt; единые цвета, шрифты, сетка и отступы; визуальные метафоры вместо клипарта; пустое пространство как элемент дизайна.
+8. Для каждого слайда дай: номер и привязку к этапу сценария; заголовок; ключевой текст; визуальную подсказку для генерации изображения или схемы; заметку для педагога с репликой из сценария.
+9. Тон спокойный и доверительный. При темах буллинга и конфликтов не показывай узнаваемые личные ситуации. Персональные данные учеников не используй.
+
+В конце добавь таблицу соответствия «этап сценария → номера слайдов → время» и список проверки готовой презентации перед показом классу.`;
 }
 function applyCons(v){
 const set=(id,val)=>{const e=$("#"+id);if(e)e.value=val;};
@@ -827,25 +1121,69 @@ const n=$$('#cons input[data-grp="'+g+'"]:checked').length;
 const b=$("#cnt-"+g);if(b){b.textContent=n?n+" "+plural(n,"выбран","выбрано","выбрано"):"не выбрано";b.classList.toggle("on",n>0);}
 });
 if(state.gen)out.textContent=buildCons(f);
+const res=$("#cons-result");if(res)res.hidden=!state.gen;
+
 const wantGamma=gammaChecked();
-const g=$("#gamma-cons"),gout=$("#gamma-out"),res=$("#cons-result"),jump=$("#gamma-jump");
-if(res)res.hidden=!state.gen;
-if(g&&gout){g.hidden=!wantGamma;if(wantGamma)gout.textContent=buildGamma(f);}
+const scen=state.scen.trim(),ready=scenReady(),w=words(scen);
+
+const sc=$("#scen-card");
+if(sc){const was=sc.hidden;sc.hidden=!wantGamma;if(was&&!sc.hidden)reveal(sc);}
+const ta=$("#scen-text");if(ta)ta.classList.toggle("ready",ready);
+const scn=$("#scen-count");if(scn){scn.textContent=w+" "+plural(w,"слово","слова","слов");scn.classList.toggle("ok",ready);}
+const ch=$("#scen-chars");if(ch)ch.textContent=String(scen.length);
+const sb=$("#scen-badge");if(sb){sb.textContent=ready?"готов":(scen.length?"мало текста":"пусто");sb.className="m-badge "+(ready?"ok":"warn");}
+const sn=$("#scen-note"),snt=$("#scen-note-text"),stc=$("#scen-to-cons");
+if(sn&&snt){
+sn.classList.toggle("ok",ready);
+const ic=sn.querySelector("svg");if(ic)ic.outerHTML=ready?ICONS.check:ICONS.alert;
+snt.textContent=ready
+?`Сценарий принят: ${w} ${plural(w,"слово","слова","слов")}. Он целиком подставляется в промт для Gamma — презентация будет построена по этому занятию.`
+:(scen.length?`Текста пока мало: ${scen.length} из ${SCEN_MIN} символов. Вставьте ответ Qwen целиком, вместе с этапами и таймингом.`
+:"Сценарий пока не вставлен. Промт для Gamma останется закрытым: без сценария презентация не будет соответствовать занятию.");
+if(stc)stc.hidden=ready;
+}
+
+const g=$("#gamma-cons"),gout=$("#gamma-out"),jump=$("#gamma-jump"),nx=$("#cons-next");
+if(nx)nx.hidden=!wantGamma;
+if(g&&gout){
+const was=g.hidden;
+g.hidden=!wantGamma;
+if(was&&!g.hidden)reveal(g);
+if(wantGamma){
+gout.textContent=buildGamma(f);
+const gn=$("#gamma-note"),gnt=$("#gamma-note-text"),gb=$("#gamma-badge"),gc=$("#gamma-copy"),gs=$("#gamma-save"),gts=$("#gamma-to-scen");
+if(gn&&gnt){
+gn.classList.toggle("ok",ready);
+const ic=gn.querySelector("svg");if(ic)ic.outerHTML=ready?ICONS.check:ICONS.alert;
+gnt.textContent=ready
+?`Сценарий внутри промта: ${w} ${plural(w,"слово","слова","слов")}. Можно копировать и отправлять в Gamma.`
+:"Сценарий не вставлен, поэтому копирование закрыто. Вставьте ответ Qwen в шаг 2 — он сразу появится внутри промта.";
+if(gts)gts.hidden=ready;
+}
+if(gb){gb.textContent=ready?"Сценарий внутри":"Нужен сценарий";gb.className="m-badge "+(ready?"ok":"warn");}
+[gc,gs].forEach(b=>{if(b){b.disabled=!ready;b.title=ready?"":"Сначала вставьте сценарий в шаг 2";}});
+}
+}
 if(jump){
 const was=jump.dataset.on==="1";
 jump.hidden=!wantGamma;jump.dataset.on=wantGamma?"1":"0";
 if(wantGamma&&!was){jump.classList.remove("pop");void jump.offsetWidth;jump.classList.add("pop");}
 }
+
 const presAny=f.outputs.some(o=>/презентац/i.test(o));
-const score=Math.round((f.topic?30:0)+(f.directions.length?20:0)+(f.features.length?15:0)+(f.outputs.length?25:0)+10);
+const score=wantGamma
+?Math.round((f.topic?25:0)+(f.directions.length?15:0)+(f.features.length?10:0)+(f.outputs.length?20:0)+(ready?30:Math.min(15,scen.length/SCEN_MIN*15)))
+:Math.round((f.topic?30:0)+(f.directions.length?20:0)+(f.features.length?15:0)+(f.outputs.length?25:0)+10);
 const m=$("#cons-meter"),mv=$("#cons-mval");
-if(m)m.style.width=score+"%";if(mv)mv.textContent=score+"%";
+if(m)m.style.width=Math.min(100,score)+"%";if(mv)mv.textContent=Math.min(100,score)+"%";
 const sum=$("#cons-sum");
 if(sum){
 const items=[f.cls,f.format,"Направлений: "+f.directions.length,"Особенностей: "+f.features.length,"Результатов: "+f.outputs.length];
 if(wantGamma||presAny)items.push("Презентация: "+f.slides);
+if(wantGamma)items.push(ready?"Сценарий: "+w+" сл.":"Сценарий: не вставлен");
 sum.innerHTML=items.map(x=>`<span>${esc(x)}</span>`).join("");
 }
+try{localStorage.setItem("psy_scenario_v1",state.scen);}catch(e){}
 }
 /* ===== Вкладки ===== */
 function switchTab(id,updateHash=true){
@@ -855,10 +1193,8 @@ $$(".tab-btn").forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle("on",o
 $$(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+id));
 if(updateHash){try{history.replaceState(null,"","#"+id);}catch(e){}}
 const panel=$("#panel-"+id);
-if(panel){
-panel.style.scrollMarginTop=stickyOffset(10)+"px";
-panel.scrollIntoView({behavior:noMotion()?"auto":"smooth",block:"start"});
-}
+if(panel){panel.style.scrollMarginTop=stickyOffset(10)+"px";
+panel.scrollIntoView({behavior:noMotion()?"auto":"smooth",block:"start"});}
 }
 /* ===== Лайтбокс ===== */
 function openLb(list,idx,origin){
@@ -874,10 +1210,10 @@ state.lbReturn=null;
 function stepLb(d){if(!state.lb)return;const n=state.lb.list.length;state.lb.idx=(state.lb.idx+d+n)%n;drawLb();}
 function drawLb(){
 const {list,idx}=state.lb;const file=list[idx];
-const all=Object.values(CONTENT).flatMap(c=>[...(c.pre||[]),...c.cards]);
+const all=Object.values(CONTENT).flatMap(c=>c.cards||[]);
 const cap=(all.flatMap(c=>c.shots||[]).find(s=>s.file===file)||{}).cap||file;
 const frame=$("#lb-frame");
-frame.innerHTML=`<img src="${IMG}${esc(file)}" alt="${esc(cap)}"><span class="shot-ph" style="display:none">${ICONS.cam}<span class="ph-file">${IMG}${esc(file)}</span></span>`;
+frame.innerHTML=`<img src="${esc(srcFor(file))}" alt="${esc(cap)}"><span class="shot-ph" style="display:none">${ICONS.cam}<span class="ph-file">${IMG}${esc(file)}</span></span>`;
 const img=frame.querySelector("img"),ph=frame.querySelector(".shot-ph");
 img.addEventListener("error",()=>{img.style.display="none";ph.style.display="flex";});
 img.addEventListener("load",()=>{img.style.display="block";ph.style.display="none";});
@@ -898,6 +1234,12 @@ b.setAttribute("aria-label",dark?"Светлая тема":"Тёмная тем�
 function toggleTheme(){state.theme=resolvedTheme()==="dark"?"light":"dark";
 try{localStorage.setItem("psy_theme_v1",state.theme);}catch(e){}applyTheme();}
 /* ===== Обработчики ===== */
+function focusScen(){
+const card=$("#scen-card"),ta=$("#scen-text");
+if(!card||card.hidden)return;
+gotoEl(card);
+if(ta)setTimeout(()=>ta.focus({preventScroll:true}),noMotion()?0:420);
+}
 function bindHandlers(){
 $("#theme-btn").addEventListener("click",toggleTheme);
 document.addEventListener("click",e=>{
@@ -912,23 +1254,14 @@ const acc=e.target.closest(".p-acc-btn");
 if(acc){const box=acc.closest(".p-acc");const open=box.classList.toggle("open");acc.setAttribute("aria-expanded",String(open));return;}
 const cp=e.target.closest("[data-copybtn]");
 if(cp){const pre=cp.closest(".p-acc")?.querySelector(".p-pre");if(pre)copyText(pre.textContent);return;}
-if(e.target.closest("#gamma-jump")){
-const g=$("#gamma-cons");
-if(g&&!g.hidden){
-g.style.scrollMarginTop=stickyOffset(12)+"px";
-g.scrollIntoView({behavior:noMotion()?"auto":"smooth",block:"start"});
-flash($("#gamma-out"));
-}
-return;}
+if(e.target.closest("#gamma-jump")){focusScen();return;}
 if(e.target.closest("#cons-gen")){
 const f=consFields();
 if(!f.topic){$("#cons-hint").textContent="Укажите тему занятия";$("#c-topic").focus();return;}
 $("#cons-hint").textContent="";state.gen=true;updateCons();
-const out=$("#cons-out");flash(out);
-const res=$("#cons-result");
-res.style.scrollMarginTop=stickyOffset(12)+"px";
-res.scrollIntoView({behavior:noMotion()?"auto":"smooth",block:"nearest"});
-toast("Промт собран под ваши параметры");return;}
+flash($("#cons-out"));gotoEl($("#cons-result"),"nearest");
+toast(gammaChecked()?"Промт собран. Ответ Qwen верните в шаг 2":"Промт собран под ваши параметры");return;}
+if(e.target.closest("#cons-next")){focusScen();return;}
 if(e.target.closest("#cons-rand")){
 applyCons(CONS_PRESETS[Math.floor(Math.random()*CONS_PRESETS.length)]);
 updateCons();if(state.gen)flash($("#cons-out"));toast("Подставлен случайный пример");return;}
@@ -936,10 +1269,38 @@ if(e.target.closest("#cons-reset")){
 applyCons(CONS_DEFAULT);state.gen=false;updateCons();toast("Параметры сброшены");return;}
 if(e.target.closest("#cons-copy")){copyText($("#cons-out").textContent);return;}
 if(e.target.closest("#cons-save")){saveText("prompt-zanyatie-psy.txt",$("#cons-out").textContent);return;}
-if(e.target.closest("#gamma-copy")){copyText($("#gamma-out").textContent);return;}
-if(e.target.closest("#gamma-save")){saveText("prompt-prezentaciya-gamma.txt",$("#gamma-out").textContent);return;}
+if(e.target.closest("#scen-paste")){
+const ta=$("#scen-text");
+if(navigator.clipboard&&navigator.clipboard.readText){
+navigator.clipboard.readText().then(txt=>{
+if(!txt||!txt.trim()){toast("Буфер обмена пуст — скопируйте ответ Qwen");focusScen();return;}
+state.scen=txt;if(ta)ta.value=txt;updateCons();flash(ta);
+toast(scenReady()?"Сценарий вставлен и подставлен в промт Gamma":"Текст вставлен, но он коротковат");
+}).catch(()=>{focusScen();toast("Браузер не дал доступ к буферу — нажмите Ctrl+V в поле");});
+}else{focusScen();toast("Нажмите Ctrl+V в поле сценария");}
+return;}
+if(e.target.closest("#scen-demo")){
+state.scen=SCEN_DEMO;const ta=$("#scen-text");if(ta)ta.value=SCEN_DEMO;
+updateCons();flash(ta);toast("Подставлен пример сценария для 7 класса");return;}
+if(e.target.closest("#scen-clear")){
+state.scen="";const ta=$("#scen-text");if(ta){ta.value="";ta.focus({preventScroll:true});}
+updateCons();toast("Сценарий очищен");return;}
+if(e.target.closest("#scen-save")){
+if(!state.scen.trim()){toast("Сначала вставьте сценарий");return;}
+saveText("scenariy-zanyatiya-psy.txt",state.scen);return;}
+if(e.target.closest("#scen-to-cons")){gotoEl($("#cons"));return;}
+if(e.target.closest("#gamma-to-scen")){focusScen();return;}
+if(e.target.closest("#gamma-copy")){
+if(!scenReady()){focusScen();toast("Сначала вставьте сценарий в шаг 2");return;}
+copyText($("#gamma-out").textContent);return;}
+if(e.target.closest("#gamma-save")){
+if(!scenReady()){focusScen();toast("Сначала вставьте сценарий в шаг 2");return;}
+saveText("prompt-prezentaciya-gamma.txt",$("#gamma-out").textContent);return;}
 });
-document.addEventListener("input",e=>{if(e.target.closest(".cons"))updateCons();});
+document.addEventListener("input",e=>{
+if(e.target.id==="scen-text"){state.scen=e.target.value;updateCons();return;}
+if(e.target.closest(".cons"))updateCons();
+});
 document.addEventListener("change",e=>{if(e.target.closest(".cons"))updateCons();});
 document.addEventListener("keydown",e=>{
 if(state.lb){
@@ -948,11 +1309,9 @@ if(e.key==="ArrowLeft")stepLb(-1);
 if(e.key==="ArrowRight")stepLb(1);
 if(e.key==="Tab"){
 const f=$$("#lb button").filter(b=>b.offsetParent!==null);
-if(f.length){
-const first=f[0],last=f[f.length-1];
+if(f.length){const first=f[0],last=f[f.length-1];
 if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}
-else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}
-}
+else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}}
 }
 return;
 }
@@ -965,15 +1324,14 @@ if(e.key==="ArrowRight")n=(i+1)%TABS.length;
 if(e.key==="ArrowLeft")n=(i-1+TABS.length)%TABS.length;
 if(e.key==="Home")n=0;
 if(e.key==="End")n=TABS.length-1;
-const next=TABS[n];
-switchTab(next.id);
-$("#tab-"+next.id)?.focus({preventScroll:true});
+const next=TABS[n];switchTab(next.id);$("#tab-"+next.id)?.focus({preventScroll:true});
 }
 });
 }
 /* ===== Инициализация ===== */
 function init(){
 try{const t=localStorage.getItem("psy_theme_v1");if(t==="light"||t==="dark")state.theme=t;}catch(e){}
+try{const s=localStorage.getItem("psy_scenario_v1");if(typeof s==="string")state.scen=s;}catch(e){}
 renderApp();bindHandlers();applyTheme();
 document.title=(MO.full||MO.title)+" · Точка ИИ";
 const md=document.querySelector('meta[name="description"]');
